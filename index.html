@@ -1,445 +1,1040 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-bs-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dünya Paramedik Günü: hayat kurtaran paramediklerin emeğini tanıyın, acil durumlarda doğru adımları öğrenin.">
-  <title>Dünya Paramedik Günü | Her Saniye, Bir Hayat</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dünya Paramedik Günü</title>
+<meta name="claude:search" content="Dünya Paramedik Günü için Türkçe, animasyonlu bir farkındalık sitesi. Geri sayım, paramedikliğin tarihi, vaka yolculuğu, 112 araması, kalp masajı ritmi, bilgi testi ve teşekkür duvarı içerir.">
+<meta name="description" content="Dünya Paramedik Günü: paramediklerin emeğini tanıyın, acil durumda doğru adımları öğrenin.">
 
-  <!-- Yalnızca Bootstrap, özel CSS ve jQuery kullanılmıştır. -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #101d35;
-      --navy-2: #172945;
-      --red: #e83d4d;
-      --red-dark: #c92d3d;
-      --cream: #f7f8fb;
-      --muted: #68758a;
-      --line: #e8ecf2;
-      --teal: #24b7a5;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { font-family: Arial, Helvetica, sans-serif; color: var(--navy); background: #fff; overflow-x: hidden; }
-    h1,h2,h3,h4,.display-font { font-family: Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
-    a { text-decoration: none; }
-    .navbar { padding: 18px 0; transition: .25s ease; }
-    .navbar.scrolled { background: rgba(16,29,53,.96); padding: 11px 0; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
-    .navbar-brand { color: #fff; font-weight: 800; letter-spacing: -.04em; display:flex; align-items:center; gap:10px; }
-    .brand-mark { width: 38px; height: 38px; display:grid; place-items:center; color:#fff; background:var(--red); border-radius:12px; font-size:22px; font-weight:800; }
-    .navbar .nav-link { color:rgba(255,255,255,.78); font-weight:600; font-size:14px; margin:0 8px; }
-    .navbar .nav-link:hover,.navbar .nav-link.active { color:#fff; }
-    .btn { border-radius: 12px; padding: 12px 19px; font-weight:700; transition:.2s ease; }
-    .btn-danger { background:var(--red); border-color:var(--red); box-shadow:0 9px 22px rgba(232,61,77,.22); }
-    .btn-danger:hover { background:var(--red-dark); border-color:var(--red-dark); transform:translateY(-2px); }
-    .btn-outline-light { border-width:1.5px; }
-    .hero { min-height: 740px; padding: 150px 0 95px; color:#fff; position:relative; overflow:hidden; background: radial-gradient(circle at 78% 45%, rgba(232,61,77,.22), transparent 28%), linear-gradient(120deg,#101d35 0%,#172945 58%,#1b2c49 100%); }
-    .hero:before { content:""; position:absolute; width:600px;height:600px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:80px;box-shadow:0 0 0 55px rgba(255,255,255,.018),0 0 0 110px rgba(255,255,255,.014); }
-    .hero:after { content:"+"; position:absolute; color:rgba(255,255,255,.04); font-size:500px; font-weight:800; right:6%;top:5%;line-height:1; transform:rotate(12deg); }
-    .hero .container { position:relative; z-index:1; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#ff9aa4; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-    .eyebrow:before { content:""; width:25px;height:2px;background:var(--red); }
-    .hero h1 { font-size:clamp(3rem,6.6vw,5.8rem); line-height:1.02; font-weight:800; max-width:760px; margin:22px 0; }
-    .hero h1 span { color:#ff6572; }
-    .hero-copy { max-width:560px; color:rgba(255,255,255,.72); font-size:17px; line-height:1.8; }
-    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
-    .hero-note { display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.62);font-size:13px;margin-top:45px; }
-    .pulse { width:9px;height:9px;border-radius:50%;background:#35d4b8;box-shadow:0 0 0 6px rgba(53,212,184,.13); }
-    .hero-visual { position:relative; z-index:2; max-width:470px; margin:10px auto 0; }
-    .visual-card { position:relative; min-height:480px; border-radius:34px; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035)); border:1px solid rgba(255,255,255,.17); box-shadow:0 30px 80px rgba(0,0,0,.24); display:flex;align-items:center;justify-content:center; }
-    .visual-card:before,.visual-card:after { content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:310px;height:310px; }
-    .visual-card:after { width:390px;height:390px; }
-    .medical-cross { position:relative;z-index:1;width:190px;height:190px;background:var(--red);border-radius:48px;display:grid;place-items:center;box-shadow:0 25px 65px rgba(232,61,77,.35);transform:rotate(-8deg); }
-    .medical-cross span { color:white;font-size:150px;line-height:.7;font-weight:500;transform:rotate(8deg); }
-    .floating-tag { position:absolute;z-index:3;background:#fff;color:var(--navy);padding:14px 17px;border-radius:15px;box-shadow:0 15px 40px rgba(0,0,0,.2);font-weight:800;font-size:13px; }
-    .floating-tag small { display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:3px; }
-    .tag-one { left:-28px;top:70px; }.tag-two { right:-25px;bottom:75px; }
-    .tag-icon { display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff0f1;color:var(--red);margin-right:8px;font-size:18px; }
-    .section-pad { padding:105px 0; }
-    .section-kicker { color:var(--red);font-weight:800;font-size:12px;letter-spacing:.15em;text-transform:uppercase; }
-    .section-title { font-size:clamp(2rem,4vw,3.35rem);font-weight:800;line-height:1.12;margin:13px 0 18px; }
-    .section-lead { color:var(--muted);font-size:16px;line-height:1.8;max-width:620px; }
-    .stats-band { background:var(--cream);padding:32px 0; }
-    .stat { text-align:center;padding:12px 20px; }
-    .stat strong { display:block;font-family:Arial, Helvetica, sans-serif;font-size:34px;font-weight:800;letter-spacing:-.05em; }
-    .stat span { color:var(--muted);font-size:13px;font-weight:600; }
-    .stat + .stat { border-left:1px solid #e1e6ee; }
-    .mission-card { border:1px solid var(--line);border-radius:22px;padding:28px;height:100%;transition:.25s ease;background:#fff; }
-    .mission-card:hover { transform:translateY(-7px);box-shadow:0 20px 45px rgba(16,29,53,.08);border-color:transparent; }
-    .icon-box { width:54px;height:54px;border-radius:16px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:25px;margin-bottom:22px; }
-    .mission-card h3 { font-size:19px;font-weight:800;margin-bottom:10px; }
-    .mission-card p { color:var(--muted);font-size:14px;line-height:1.75;margin:0; }
-    .dark-section { background:var(--navy);color:#fff;position:relative;overflow:hidden; }
-    .dark-section:before { content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.07);right:-180px;top:-150px;box-shadow:0 0 0 55px rgba(255,255,255,.02),0 0 0 110px rgba(255,255,255,.015); }
-    .dark-section .section-lead { color:rgba(255,255,255,.65); }
-    .step-list { position:relative;margin-top:35px; }
-    .step-list:before { content:"";position:absolute;left:22px;top:22px;bottom:30px;width:1px;background:rgba(255,255,255,.18); }
-    .step { display:flex;gap:20px;position:relative;margin-bottom:25px; }
-    .step-number { flex:0 0 45px;height:45px;border-radius:14px;background:rgba(232,61,77,.16);border:1px solid rgba(255,101,114,.35);color:#ff8791;display:grid;place-items:center;font-weight:800; }
-    .step h3 { font-size:17px;font-weight:800;margin:2px 0 6px; }
-    .step p { color:rgba(255,255,255,.62);font-size:14px;line-height:1.7;margin:0;max-width:500px; }
-    .callout { background:linear-gradient(135deg,#e83d4d,#c92d3d);border-radius:25px;padding:30px;color:white;box-shadow:0 20px 45px rgba(232,61,77,.2); }
-    .callout h3 { font-size:23px;font-weight:800; }
-    .callout p { color:rgba(255,255,255,.82);font-size:14px;line-height:1.7; }
-    .callout .btn { background:white;color:var(--red-dark);border:0; }
-    .myth-card { background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;height:100%; }
-    .myth-label { display:inline-block;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#fff0f1;color:var(--red); }
-    .myth-card h3 { font-size:18px;font-weight:800;margin:15px 0 8px; }
-    .myth-card p { color:var(--muted);font-size:14px;line-height:1.7;margin:0; }
-    .quiz-wrap { background:var(--cream);border-radius:28px;padding:34px; }
-    .quiz-option { display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:15px 17px;border-radius:13px;margin-top:10px;color:var(--navy);font-weight:600;transition:.2s; }
-    .quiz-option:hover { border-color:var(--red);background:#fff8f8; }
-    .quiz-option.selected { border-color:var(--red);background:#fff0f1; }
-    .quiz-feedback { min-height:28px;font-size:14px;font-weight:700;margin-top:15px; }
-    .quiz-feedback.good { color:#159b7f; }.quiz-feedback.bad { color:var(--red); }
-    .quote-section { padding:85px 0;background:#fff; }
-    .quote-box { max-width:850px;margin:auto;text-align:center; }
-    .quote-mark { color:var(--red);font-size:68px;line-height:.7;font-family:Georgia,serif; }
-    .quote-box blockquote { font-family:Arial, Helvetica, sans-serif;font-size:clamp(1.5rem,3.3vw,2.6rem);font-weight:800;line-height:1.3;letter-spacing:-.04em;margin:22px 0; }
-    .quote-box p { color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase; }
-    .footer { background:#0b1629;color:rgba(255,255,255,.65);padding:55px 0 25px; }
-    .footer .navbar-brand { color:#fff; }.footer p { font-size:13px;line-height:1.8;max-width:360px; }
-    .footer a { color:rgba(255,255,255,.65);font-size:13px; }.footer a:hover { color:#fff; }
-    .footer-bottom { border-top:1px solid rgba(255,255,255,.1);margin-top:35px;padding-top:20px;font-size:12px; }
-    .back-top { position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:14px;background:var(--red);color:white;font-size:20px;box-shadow:0 10px 25px rgba(232,61,77,.3);display:none;z-index:1000; }
-    .back-top:hover { background:var(--red-dark); }
-    .reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease; }
-    .reveal.visible { opacity:1;transform:translateY(0); }
-    @media (max-width:991px) {
-      .navbar-collapse { background:#14243d;padding:15px 18px;border-radius:16px;margin-top:12px; }
-      .hero { padding-top:130px; }.hero-visual { max-width:390px;margin-top:55px; }.visual-card { min-height:390px; }
-      .tag-one { left:0; }.tag-two { right:0; }
-      .stat + .stat { border-left:0; }
-    }
-    @media (max-width:575px) {
-      .hero { min-height:auto;padding:125px 0 75px; }.hero h1 { font-size:3.1rem; }
-      .visual-card { min-height:320px; }.medical-cross { width:140px;height:140px;border-radius:35px; }.medical-cross span { font-size:110px; }
-      .floating-tag { padding:10px 12px;font-size:11px; }.tag-one { top:35px; }.tag-two { bottom:35px; }
-      .section-pad { padding:75px 0; }.quiz-wrap { padding:23px; }
-    }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ========== TEMEL ========== */
+:root{
+  color-scheme:light;
+  --gece:#0b1526; --lacivert:#14243f; --kirmizi:#e0243a; --koyu-kirmizi:#b9172b;
+  --fosfor:#d7f23c; --monitor:#2ee6b8; --mavi:#2f7bff; --kar:#f2f5fa; --gri:#566680; --cizgi:#dfe5ef;
+  --baslik:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --govde:"Barlow",Arial,Helvetica,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--govde);color:var(--gece);background:#fff;font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{color:inherit;font-family:var(--baslik);font-weight:800;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.5vw,3.8rem);margin-bottom:.9rem}
+h3{font-size:1.55rem}
+.ik{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.bolum{padding:96px 0;position:relative}
+.bolum-alt{color:var(--gri);max-width:62ch}
+.koyu{background:var(--gece);color:#fff}
+.koyu .bolum-alt{color:#aebbd0}
+.acik{background:var(--kar)}
+.btn{font-weight:700;border-radius:10px;padding:.7rem 1.25rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-kirmizi{--bs-btn-color:#fff;--bs-btn-bg:var(--kirmizi);--bs-btn-hover-bg:var(--koyu-kirmizi);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--koyu-kirmizi);--bs-btn-active-color:#fff;--bs-btn-disabled-bg:#c9808a;--bs-btn-disabled-color:#fff;box-shadow:0 10px 24px rgba(224,36,58,.3)}
+.btn-fosfor{--bs-btn-color:var(--gece);--bs-btn-bg:var(--fosfor);--bs-btn-hover-bg:#e6ff5c;--bs-btn-hover-color:var(--gece);--bs-btn-active-bg:#e6ff5c;--bs-btn-active-color:var(--gece)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mavi);outline-offset:3px}
+
+/* ========== YÜKLEYİCİ ========== */
+.yukleyici{position:fixed;inset:0;z-index:2000;background:var(--gece);display:grid;place-items:center;animation:kapan .5s 1.1s forwards}
+.yukleyici svg{width:min(320px,70vw)}
+.yukleyici path{stroke:var(--monitor);stroke-width:3;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:ciz 1.1s linear forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@keyframes kapan{to{opacity:0;visibility:hidden}}
+
+/* ========== MENÜ ========== */
+.ilerleme{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--kirmizi),var(--fosfor));z-index:1100}
+#menu{padding:16px 0;transition:background .3s,padding .3s,box-shadow .3s}
+#menu.kaydi{background:rgba(11,21,38,.96);padding:8px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.marka{display:flex;align-items:center;gap:10px;font-family:var(--baslik);font-weight:800;font-size:1.55rem;color:#fff!important}
+.marka-ik{width:40px;height:40px;border-radius:12px;background:var(--kirmizi);display:grid;place-items:center;animation:atis 1.4s infinite}
+@keyframes atis{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.13)}20%{transform:scale(1)}30%{transform:scale(1.08)}}
+#menu .nav-link{color:#c3cee0;font-weight:600;position:relative;margin:0 4px}
+#menu .nav-link::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2px;background:var(--fosfor);transform:scaleX(0);transition:transform .3s}
+#menu .nav-link:hover,#menu .nav-link.aktif{color:#fff}
+#menu .nav-link:hover::after,#menu .nav-link.aktif::after{transform:scaleX(1)}
+@media(max-width:1199px){#menu .navbar-collapse{background:var(--lacivert);border-radius:14px;padding:12px 16px;margin-top:10px;max-height:75vh;overflow:auto}}
+
+/* ========== GİRİŞ ========== */
+.giris{background:radial-gradient(900px 500px at 80% 10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at 10% 80%,rgba(224,36,58,.22),transparent 60%),var(--gece);color:#fff;padding-top:130px;overflow:hidden;position:relative}
+.rozet{display:inline-flex;align-items:center;gap:10px;background:rgba(215,242,60,.12);color:var(--fosfor);border:1px solid rgba(215,242,60,.35);border-radius:99px;padding:6px 16px;font-weight:700;font-size:.9rem}
+.nokta{width:9px;height:9px;border-radius:50%;background:var(--fosfor);animation:yanson 1.4s infinite}
+@keyframes yanson{50%{opacity:.25}}
+.giris h1{font-size:clamp(3.4rem,8.4vw,6.4rem);line-height:.92;margin:22px 0}
+.kelime{display:inline-block;animation:yuksel .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes yuksel{from{opacity:0;transform:translateY(60px) rotate(4deg)}}
+.vurgu{color:var(--kirmizi)}
+.giris p.lead{color:#bcc8dc;max-width:52ch}
+.sayac{display:grid;grid-template-columns:repeat(4,minmax(0,92px));gap:10px;margin-top:10px}
+.sayac div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;text-align:center;padding:10px 4px}
+.sayac b{display:block;font-family:var(--baslik);font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums}
+.sayac span{font-size:.8rem;color:#aebbd0}
+
+.monitor{background:#050b15;border:8px solid #22324f;border-radius:24px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 60px rgba(46,230,184,.12);animation:suzul 6s ease-in-out infinite}
+@keyframes suzul{50%{transform:translateY(-12px)}}
+.monitor-ust{display:flex;justify-content:space-between;align-items:center;color:#7f93b4;font-size:.8rem;font-weight:700}
+.ekg{width:100%;height:130px;display:block;overflow:hidden;background-image:linear-gradient(rgba(46,230,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,184,.08) 1px,transparent 1px);background-size:22px 22px}
+.ekg path{fill:none;stroke:var(--monitor);stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--monitor))}
+.ekg g{animation:akis 1.65s linear infinite}
+@keyframes akis{to{transform:translateX(-200px)}}
+.degerler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.degerler div{border-top:2px solid #1c2c48;padding-top:8px;font-size:.75rem;color:#7f93b4}
+.degerler b{display:block;font-family:var(--baslik);font-size:2.2rem;line-height:1;color:var(--monitor)}
+.degerler div:nth-child(2) b{color:#6fb4ff}.degerler div:nth-child(3) b{color:var(--fosfor)}
+
+/* Ambulans sahnesi */
+.sahne{position:relative;height:230px;margin-top:40px}
+.sehir{position:absolute;left:0;bottom:50px;width:2400px;height:130px;animation:sehir 40s linear infinite;opacity:.55}
+@keyframes sehir{to{transform:translateX(-1200px)}}
+.yol{position:absolute;left:-10px;right:-10px;bottom:0;height:52px;background:#1a2438;border-top:4px solid #33415c}
+.yol::after{content:"";position:absolute;left:0;right:-160px;top:22px;height:5px;background:repeating-linear-gradient(90deg,#e9eef7 0 46px,transparent 46px 80px);animation:serit .5s linear infinite}
+@keyframes serit{to{transform:translateX(-80px)}}
+.ambulans{position:absolute;bottom:16px;left:50%;width:min(370px,86vw);margin-left:calc(min(370px,86vw) / -2);z-index:2;animation:gel 2.2s 1.1s cubic-bezier(.15,.8,.3,1) both}
+@keyframes gel{from{transform:translateX(-110vw)}}
+.ambulans .govde{animation:sallan .45s ease-in-out infinite}
+@keyframes sallan{50%{transform:translateY(2px)}}
+.teker{transform-box:fill-box;transform-origin:center;animation:don .6s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.lamba-k{animation:cakar .8s steps(1) infinite}.lamba-m{animation:cakar .8s .4s steps(1) infinite}
+@keyframes cakar{50%{opacity:.2}}
+
+/* ========== AKAN ŞERİT ========== */
+.serit-yazi{background:var(--fosfor);color:var(--gece);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:var(--baslik);font-weight:800;font-size:1.45rem}
+.serit-yazi>div{display:inline-flex;animation:kay 30s linear infinite}
+.serit-yazi span{padding:0 22px}
+.serit-yazi:hover>div{animation-play-state:paused}
+@keyframes kay{to{transform:translateX(-50%)}}
+
+/* ========== BELİRME ========== */
+.belir{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.belir.gizli{opacity:0;transform:translateY(44px)}
+.belir.soldan.gizli{transform:translateX(-60px)}
+.belir.sagdan.gizli{transform:translateX(60px)}
+.belir.buyu.gizli{transform:scale(.82)}
+
+/* ========== SAYILAR ========== */
+.istatistik{text-align:center;padding:12px}
+.istatistik b{display:block;font-family:var(--baslik);font-size:clamp(2.7rem,7vw,4.2rem);line-height:1;color:var(--kirmizi);font-variant-numeric:tabular-nums}
+.istatistik span{color:var(--gri);font-weight:600;font-size:.95rem}
+
+/* ========== KARTLAR ========== */
+.kart{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:28px;height:100%;color:var(--gece);transition:box-shadow .3s,transform .15s}
+.kart:hover{box-shadow:0 22px 46px rgba(11,21,38,.13)}
+.kart p{color:var(--gri);margin:0}
+.ikon-kutu{width:58px;height:58px;border-radius:16px;background:#fdeaec;color:var(--kirmizi);display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px;transition:transform .4s,background .3s,color .3s}
+.kart:hover .ikon-kutu{transform:rotate(-10deg) scale(1.12);background:var(--kirmizi);color:#fff}
+
+/* ========== ZAMAN ÇİZELGESİ ========== */
+.zaman{position:relative;max-width:760px;margin:40px auto 0;padding-left:54px}
+.zaman::before,.zaman-dolu{content:"";position:absolute;left:17px;top:6px;width:4px;border-radius:4px}
+.zaman::before{bottom:6px;background:var(--cizgi)}
+.zaman-dolu{height:0;background:var(--kirmizi);z-index:1}
+.olay{position:relative;padding-bottom:30px}
+.olay::before{content:"";position:absolute;left:-45px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--cizgi);z-index:2;transition:.4s}
+.olay.gecti::before{border-color:var(--kirmizi);box-shadow:0 0 0 7px rgba(224,36,58,.16)}
+.olay time{font-family:var(--baslik);font-weight:800;font-size:2rem;line-height:1;color:var(--kirmizi)}
+.olay h3{margin:4px 0}.olay p{color:var(--gri);margin:0}
+
+/* ========== SEKMELER ========== */
+.nav-pills{--bs-nav-pills-link-active-bg:var(--kirmizi);gap:8px}
+.nav-pills .nav-link{color:var(--gece);border:1px solid var(--cizgi);background:#fff;font-weight:700}
+.nav-pills .nav-link.active{color:#fff;border-color:var(--kirmizi)}
+.tab-pane{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:28px}
+.tab-pane li{margin-bottom:8px}
+
+/* ========== VAKA YOLCULUĞU ========== */
+.rota{position:relative;margin:56px 0 28px}
+.rota-hat{position:absolute;left:22px;right:22px;top:20px;height:5px;background:#263856;border-radius:5px}
+.rota-dolu{height:100%;width:0;background:var(--fosfor);border-radius:5px;transition:width .7s ease}
+.rota-arac{position:absolute;bottom:18px;left:0;width:62px;transform:translateX(-50%);transition:left .7s ease}
+.duraklar{display:flex;justify-content:space-between;position:relative}
+.durak{width:45px;height:45px;border-radius:50%;border:3px solid #263856;background:var(--gece);color:#aebbd0;font-weight:700;transition:.3s;padding:0}
+.durak.gecti{border-color:var(--fosfor);color:var(--fosfor)}
+.durak.aktif{background:var(--fosfor);color:var(--gece);transform:scale(1.18)}
+.durak-bilgi{background:var(--lacivert);border:1px solid #2a3d61;border-radius:18px;padding:28px;min-height:210px}
+.durak-bilgi.yeni{animation:sagdanGel .5s both}
+@keyframes sagdanGel{from{opacity:0;transform:translateX(30px)}}
+
+/* ========== ÇEVİRMELİ KARTLAR ========== */
+.cevir{perspective:1000px;background:none;border:0;padding:0;width:100%;height:240px;text-align:left}
+.cevir-ic{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.cevir.acik-kart .cevir-ic{transform:rotateY(180deg)}
+.yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--cizgi);background:#fff;color:var(--gece)}
+.yuz strong{font-family:var(--baslik);font-size:1.6rem;line-height:1.15;display:block}
+.yuz small{color:var(--gri);margin-top:10px;font-size:.9rem}
+.yuz.arka{transform:rotateY(180deg);background:var(--lacivert);color:#fff;border-color:var(--lacivert);font-size:1rem}
+.yuz .ik{font-size:2.6rem;color:var(--kirmizi);margin-bottom:16px}
+.yanlis-etiket{align-self:flex-start;background:#fdeaec;color:var(--koyu-kirmizi);font-weight:700;border-radius:7px;padding:2px 10px;font-size:.85rem;margin-bottom:12px}
+.dogru-etiket{align-self:flex-start;background:var(--fosfor);color:var(--gece);font-weight:700;border-radius:7px;padding:2px 10px;font-size:.85rem;margin-bottom:10px}
+
+/* ========== TELEFON ========== */
+.telefon{max-width:350px;margin:auto;background:#050b15;border:10px solid #273755;border-radius:40px;padding:18px 14px}
+.telefon-ust{text-align:center;border-bottom:1px solid #1d2b47;padding-bottom:10px}
+.telefon-ust b{font-family:var(--baslik);font-size:2.4rem;line-height:1;display:block}
+.sohbet{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px}
+.balon{max-width:86%;border-radius:16px;padding:9px 13px;font-size:.95rem;line-height:1.45;animation:balon .35s both}
+.balon.gorevli{background:var(--lacivert);align-self:flex-start;border-bottom-left-radius:4px}
+.balon.sen{background:var(--kirmizi);align-self:flex-end;border-bottom-right-radius:4px}
+.balon small{display:block;font-weight:700;opacity:.7;font-size:.72rem}
+@keyframes balon{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.adim{display:flex;gap:16px;margin-bottom:20px}
+.adim>b{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(224,36,58,.2);border:1px solid var(--kirmizi);display:grid;place-items:center;font-family:var(--baslik);font-size:1.4rem}
+.adim p{margin:0;color:#aebbd0}.adim h3{margin-bottom:2px;font-size:1.35rem}
+
+/* ========== KALP MASAJI RİTMİ ========== */
+.koc{background:var(--gece);color:#fff;border-radius:26px;padding:30px;text-align:center}
+.kalp-alan{position:relative;width:230px;height:230px;margin:14px auto;display:grid;place-items:center}
+.kalp{width:170px;height:170px;border-radius:50%;background:var(--kirmizi);display:grid;place-items:center;font-family:var(--baslik);font-weight:800;font-size:4.6rem;transition:transform .12s;font-variant-numeric:tabular-nums}
+.kalp.bas{transform:scale(.84)}
+.kalp.soluk{background:var(--mavi)}
+.dalga{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid var(--kirmizi);animation:dalga .6s ease-out forwards;pointer-events:none}
+@keyframes dalga{to{transform:scale(1.45);opacity:0}}
+.uyari{background:#fff7d6;border-left:5px solid #e8a900;border-radius:10px;padding:14px 18px;font-size:.95rem}
+
+/* ========== YOL VER ========== */
+.kavsak{position:relative;height:290px;border-radius:20px;background:#27324a;overflow:hidden;border-top:12px solid #3d6b4f;border-bottom:12px solid #3d6b4f}
+.kavsak::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 60px);opacity:.6}
+.arac{position:absolute;width:86px;height:46px;border-radius:14px;z-index:2;transition:top 1s ease;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.arac::before,.arac::after{content:"";position:absolute;top:7px;bottom:7px;border-radius:5px;background:#0b1526;opacity:.7}
+.arac::before{right:16px;width:17px}.arac::after{left:14px;width:11px}
+.ust{top:62px}.alt{top:162px}
+.kavsak.yol-acik .ust{top:12px}
+.kavsak.yol-acik .alt{top:208px}
+.amb-ust{left:-130px;top:111px;width:104px;background:#fff;z-index:3}
+.amb-ust i{position:absolute;left:44px;top:6px;width:11px;height:17px;background:var(--kirmizi);border-radius:3px;z-index:2;animation:cakar .8s steps(1) infinite}
+.amb-ust i+i{top:23px;background:var(--mavi);animation-delay:.4s}
+.kavsak.yol-acik .amb-ust{animation:gec 2.8s 1s ease-in-out forwards}
+@keyframes gec{to{left:calc(100% + 30px)}}
+
+/* ========== TEST ========== */
+.test{background:#fff;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 60px rgba(11,21,38,.1);position:relative;overflow:hidden}
+.progress{height:10px;--bs-progress-bar-bg:var(--kirmizi)}
+.secenek{display:block;width:100%;text-align:left;border:2px solid var(--cizgi);background:#fff;color:var(--gece);border-radius:12px;padding:13px 16px;margin-top:10px;font-weight:600;transition:.2s;animation:sagdanGel .4s both}
+.secenek:not(:disabled):hover{border-color:var(--kirmizi);transform:translateX(6px)}
+.secenek.dogru{background:#e3f9ee;border-color:#149a68}
+.secenek.yanlis{background:#fdeaec;border-color:var(--kirmizi);animation:titre .4s}
+@keyframes titre{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.sonuc-halka{width:170px;height:170px;border-radius:50%;margin:10px auto 18px;display:grid;place-items:center}
+.sonuc-halka b{width:134px;height:134px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--baslik);font-size:3rem}
+.konfeti{position:absolute;top:-14px;width:9px;height:15px;animation:dus 2.6s ease-in forwards;pointer-events:none}
+@keyframes dus{to{transform:translateY(720px) rotate(720deg);opacity:0}}
+
+/* ========== TEŞEKKÜR DUVARI ========== */
+.not{background:#fff;color:var(--gece);border-radius:6px 6px 22px 6px;padding:20px;height:100%;box-shadow:0 12px 28px rgba(0,0,0,.25);transform:rotate(-1.5deg);transition:transform .3s;overflow-wrap:anywhere}
+.duvar>div:nth-child(even) .not{transform:rotate(1.8deg);background:#f4fbc4}
+.duvar .not:hover{transform:rotate(0) scale(1.04)}
+.not small{color:var(--gri);font-weight:700;display:block;margin-top:10px}
+.duvar>div.yeni{animation:yapistir .6s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes yapistir{from{opacity:0;transform:scale(1.6) rotate(12deg)}}
+
+/* ========== ALT ========== */
+footer{background:#060d19;color:#96a5bd;padding:56px 0 24px}
+footer a{color:#c3cee0;text-decoration:none}footer a:hover{color:var(--fosfor)}
+.yukari{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border:0;border-radius:14px;background:var(--kirmizi);color:#fff;font-size:1.3rem;z-index:1000;display:none;box-shadow:0 10px 24px rgba(224,36,58,.4)}
+
+@media(max-width:575px){
+  .bolum{padding:68px 0}
+  .durak{width:36px;height:36px;font-size:.9rem}.rota-hat{top:16px}
+  .rota-arac{width:48px}
+  .arac{width:66px;height:42px}.amb-ust{width:84px}.amb-ust i{left:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .yukleyici{display:none}
+  .kavsak.yol-acik .amb-ust{left:40%}
+}
+</style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand" href="#anasayfa"><span class="brand-mark">+</span> PARAMEDİK<span style="color:#ff6572">.</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Menüyü aç"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#hakkinda">Günün Anlamı</a></li>
-          <li class="nav-item"><a class="nav-link" href="#gorevler">Görevleri</a></li>
-          <li class="nav-item"><a class="nav-link" href="#ilk-yardim">İlk Adımlar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#bilgi">Bilgi Testi</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-danger btn-sm" href="#ilk-yardim">Bilgi Edin <span aria-hidden="true">↗</span></a></li>
+
+<!-- İKON SETİ (SVG) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-nabiz" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+  <symbol id="i-kalp" viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 14.500 12 20 12 20z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-kalkan" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-canta" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M12 10.500v6M9 13.500h6"/></symbol>
+  <symbol id="i-steteskop" viewBox="0 0 24 24"><path d="M5 3v6a5 5 0 0 0 10 0V3M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11.500" r="2.500"/></symbol>
+  <symbol id="i-tup" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="15" rx="3"/><path d="M12 7V3M9 3h6M8 13h8"/></symbol>
+  <symbol id="i-sedye" viewBox="0 0 24 24"><path d="M3 11h18M3 11V7M5 11l12 8M19 11L7 19"/><circle cx="6" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/></symbol>
+  <symbol id="i-gosterge" viewBox="0 0 24 24"><circle cx="12" cy="11" r="8"/><path d="M12 11l4-3M12 19v3M7 11h1M12 6v1"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-yukari" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<div class="yukleyici" aria-hidden="true">
+  <svg viewBox="0 0 320 100"><path d="M0 50H90l10-10 10 10h20l8 10 14-52 14 76 10-34h30q12-22 24 0h90"/></svg>
+</div>
+
+<div class="ilerleme" id="ilerleme"></div>
+
+<!-- ========== MENÜ ========== -->
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top" id="menu">
+  <div class="container">
+    <a class="navbar-brand marka" href="#anasayfa"><span class="marka-ik"><svg class="ik"><use href="#i-nabiz"/></svg></span>PARAMEDİK</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuIc" aria-controls="menuIc" aria-expanded="false" aria-label="Menüyü aç"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menuIc">
+      <ul class="navbar-nav ms-auto">
+        <li><a class="nav-link" href="#anlam">Günün Anlamı</a></li>
+        <li><a class="nav-link" href="#tarih">Tarihçe</a></li>
+        <li><a class="nav-link" href="#gorev">Bir Vaka</a></li>
+        <li><a class="nav-link" href="#ilkyardim">112</a></li>
+        <li><a class="nav-link" href="#ritim">Kalp Masajı</a></li>
+        <li><a class="nav-link" href="#yolver">Yol Ver</a></li>
+        <li><a class="nav-link" href="#test">Test</a></li>
+        <li><a class="nav-link" href="#tesekkur">Teşekkür</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== GİRİŞ ========== -->
+<header class="giris" id="anasayfa">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="rozet"><span class="nokta"></span>8 Temmuz Dünya Paramedik Günü</span>
+        <h1>
+          <span class="kelime" style="animation-delay:1.15s">Her</span>
+          <span class="kelime" style="animation-delay:1.3s">saniye,</span><br>
+          <span class="kelime vurgu" style="animation-delay:1.45s">bir</span>
+          <span class="kelime vurgu" style="animation-delay:1.6s">hayat.</span>
+        </h1>
+        <p class="lead">Siren sesini duyduğumuzda birileri çoktan yola çıkmıştır. Bu sayfa, en zor anlarda yardıma ilk koşan paramediklerin bilgisine, cesaretine ve emeğine bir teşekkürdür.</p>
+        <div class="d-flex flex-wrap gap-3 my-4">
+          <a class="btn btn-kirmizi" href="#gorev">Bir vakayı takip et</a>
+          <a class="btn btn-outline-light" href="#ritim">Kalp masajı ritmini öğren</a>
+        </div>
+        <p class="mb-1 fw-bold" id="sayacBaslik">Bir sonraki Paramedik Günü'ne kalan süre</p>
+        <div class="sayac" id="sayac">
+          <div><b id="sGun">--</b><span>gün</span></div>
+          <div><b id="sSaat">--</b><span>saat</span></div>
+          <div><b id="sDk">--</b><span>dakika</span></div>
+          <div><b id="sSn">--</b><span>saniye</span></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="monitor">
+          <div class="monitor-ust"><span>HASTA MONİTÖRÜ (temsili)</span><span><span class="nokta d-inline-block me-1"></span>CANLI</span></div>
+          <svg class="ekg" viewBox="0 0 600 100" preserveAspectRatio="none" aria-label="Kalp ritmi çizgisi" role="img"><g><path id="ekgYol" d="M0 50"/></g></svg>
+          <div class="degerler">
+            <div>NABIZ /dk<b id="mNabiz">72</b></div>
+            <div>SpO₂ %<b id="mOks">98</b></div>
+            <div>SOLUNUM /dk<b id="mSol">16</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sahne" aria-hidden="true">
+    <svg class="sehir" id="sehir" viewBox="0 0 2400 130" preserveAspectRatio="none"></svg>
+    <div class="yol"></div>
+    <div class="ambulans">
+      <svg viewBox="0 0 420 190">
+        <g class="govde">
+          <rect class="lamba-k" x="196" y="6" width="30" height="16" rx="6" fill="#ff3b50"/>
+          <rect class="lamba-m" x="230" y="6" width="30" height="16" rx="6" fill="#2f7bff"/>
+          <rect x="22" y="22" width="262" height="128" rx="14" fill="#fff"/>
+          <path d="M284 52h58q12 0 20 10l30 40q12 6 12 20v20q0 8-10 8H284z" fill="#fff"/>
+          <path d="M296 64h43q8 0 13 7l24 33h-80z" fill="#14243f"/>
+          <rect x="44" y="40" width="54" height="34" rx="6" fill="#14243f"/>
+          <rect x="22" y="100" width="380" height="18" fill="#e0243a"/>
+          <rect x="22" y="118" width="380" height="8" fill="#d7f23c"/>
+          <path d="M110 62h26l10-20 14 42 10-22h24" fill="none" stroke="#e0243a" stroke-width="5" stroke-linejoin="round"/>
+          <text x="198" y="72" font-family="Arial" font-weight="800" font-size="34" fill="#e0243a">112</text>
+          <text x="58" y="94" font-family="Arial" font-weight="800" font-size="19" letter-spacing="4" fill="#14243f">AMBULANS</text>
+          <rect x="390" y="120" width="14" height="12" rx="3" fill="#ffd84d"/>
+        </g>
+        <g><circle cx="96" cy="152" r="32" fill="#060d19"/><g class="teker"><circle cx="96" cy="152" r="16" fill="#c5cfde"/><path d="M96 137v30M81 152h30" stroke="#56667f" stroke-width="5"/></g></g>
+        <g><circle cx="330" cy="152" r="32" fill="#060d19"/><g class="teker"><circle cx="330" cy="152" r="16" fill="#c5cfde"/><path d="M330 137v30M315 152h30" stroke="#56667f" stroke-width="5"/></g></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="serit-yazi" aria-hidden="true"><div id="seritIc">
+  <span>Bilgi</span><span>✦</span><span>Cesaret</span><span>✦</span><span>Şefkat</span><span>✦</span><span>Ekip ruhu</span><span>✦</span><span>7/24 görev</span><span>✦</span><span>Acil durumda 112</span><span>✦</span><span>Ambulansa yol ver</span><span>✦</span>
+</div></div>
+
+<main>
+<!-- ========== SAYILAR ========== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3 belir buyu"><div class="istatistik"><b data-say="112">112</b><span>Türkiye'nin acil çağrı numarası</span></div></div>
+      <div class="col-6 col-lg-3 belir buyu"><div class="istatistik"><b data-say="1993">1993</b><span>İlk paramedik programı açıldı</span></div></div>
+      <div class="col-6 col-lg-3 belir buyu"><div class="istatistik"><b data-say="1994">1994</b><span>112 acil yardım merkezleri kuruldu</span></div></div>
+      <div class="col-6 col-lg-3 belir buyu"><div class="istatistik"><b data-say="24">24</b><span>saat, haftanın 7 günü nöbet</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GÜNÜN ANLAMI ========== -->
+<section class="bolum acik" id="anlam">
+  <div class="container">
+    <div class="row g-5 align-items-end mb-5">
+      <div class="col-lg-7 belir soldan"><h2>Bir üniformanın ardında kocaman bir yürek var</h2></div>
+      <div class="col-lg-5 belir sagdan"><p class="bolum-alt mb-0">Dünya Paramedik Günü her yıl 8 Temmuz'da kutlanır. Tarih, modern ambulans hizmetinin öncülerinden Fransız cerrah Dominique-Jean Larrey'in doğum gününden gelir. Gün ilk kez 2022'de kutlandı.</p></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 belir"><article class="kart egim"><div class="ikon-kutu"><svg class="ik"><use href="#i-kalp"/></svg></div><h3>Önce insan</h3><p>Her vaka bir insanın ve ailesinin hayatıdır. Sakin bir ses ve saygılı bir yaklaşım, müdahalenin parçasıdır.</p></article></div>
+      <div class="col-md-4 belir" style="transition-delay:.12s"><article class="kart egim"><div class="ikon-kutu"><svg class="ik"><use href="#i-sim"/></svg></div><h3>Hızlı ve doğru karar</h3><p>Paramedikler eğitim ve protokoller ışığında, dakikalar içinde durumu değerlendirip harekete geçer.</p></article></div>
+      <div class="col-md-4 belir" style="transition-delay:.24s"><article class="kart egim"><div class="ikon-kutu"><svg class="ik"><use href="#i-kalkan"/></svg></div><h3>Güven ve dayanışma</h3><p>Olay yerinden hastaneye uzanan zincirde ekip çalışması ve doğru bilgi aktarımı hayat kurtarır.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TARİHÇE ========== -->
+<section class="bolum" id="tarih">
+  <div class="container">
+    <div class="text-center belir">
+      <h2>Savaş meydanından 112'ye</h2>
+      <p class="bolum-alt mx-auto">Sayfayı kaydırdıkça hastane öncesi acil yardımın yolculuğu ilerler.</p>
+    </div>
+    <div class="zaman" id="zaman">
+      <div class="zaman-dolu" id="zamanDolu"></div>
+      <div class="olay belir sagdan"><time>1792</time><h3>Uçan ambulanslar</h3><p>Larrey, yaralıları cephede hızla tahliye etmek için atlı hafif arabalar tasarlamaya başladı.</p></div>
+      <div class="olay belir sagdan"><time>1930</time><h3>İlk yasal görev</h3><p>Umumi Hıfzıssıhha Kanunu, tıbbi imdat ve yardım teşkilatı kurma görevini belediyelere verdi.</p></div>
+      <div class="olay belir sagdan"><time>1986</time><h3>077 Hızır Acil Servis</h3><p>Türkiye'de acil ambulans çağrıları için Hızır Acil uygulaması başladı.</p></div>
+      <div class="olay belir sagdan"><time>1993</time><h3>İlk paramedik programı</h3><p>Dokuz Eylül Üniversitesi, Türkiye'nin ilk paramedik eğitim programını açtı.</p></div>
+      <div class="olay belir sagdan"><time>1994</time><h3>112 dönemi</h3><p>Sağlık Bakanlığı, üç büyük ilde 112 Acil Yardım ve Kurtarma Merkezlerini kurdu.</p></div>
+      <div class="olay belir sagdan"><time>1995</time><h3>İlk mezunlar</h3><p>Türkiye'nin ilk paramedikleri mezun oldu ve mesleğin yolu açıldı.</p></div>
+      <div class="olay belir sagdan pb-0"><time>2022</time><h3>İlk Dünya Paramedik Günü</h3><p>Dünyanın dört bir yanındaki paramedikler 8 Temmuz'da ilk kez birlikte kutlandı.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PARAMEDİK KİMDİR ========== -->
+<section class="bolum acik">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 belir soldan">
+        <h2>Paramedik kimdir?</h2>
+        <p class="bolum-alt">Ambulansta sık sık yan yana çalışan iki meslek karıştırılır. Sekmelere dokunarak farkı ve mesleğe giden yolu gör.</p>
+      </div>
+      <div class="col-lg-7 belir sagdan">
+        <ul class="nav nav-pills mb-3" role="tablist">
+          <li role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#s1" type="button" role="tab">Paramedik</button></li>
+          <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#s2" type="button" role="tab">ATT</button></li>
+          <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#s3" type="button" role="tab">Nasıl olunur?</button></li>
         </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero" id="anasayfa">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <div class="eyebrow">Dünya Paramedik Günü · 8 Eylül</div>
-          <h1>Her saniye,<br><span>bir hayat.</span></h1>
-          <p class="hero-copy">Zamanla yarışan, umuda ilk ulaşan ve hayatın en zor anlarında yanında olan paramediklere… Bugün, onların cesaretini, bilgisini ve emeğini hatırlama günü.</p>
-          <div class="hero-actions">
-            <a href="#hakkinda" class="btn btn-danger">Bu özel günü keşfet <span aria-hidden="true">→</span></a>
-            <a href="#ilk-yardim" class="btn btn-outline-light">İlk yardım bilgisi</a>
-          </div>
-          <div class="hero-note"><span class="pulse"></span> Bir meslekten fazlası: insan hayatına dokunmak.</div>
-        </div>
-        <div class="col-lg-5">
-          <div class="hero-visual">
-            <div class="visual-card">
-              <div class="medical-cross"><span>+</span></div>
-              <div class="floating-tag tag-one"><span class="tag-icon">♡</span> Önce insan<small>Her koşulda, her zaman</small></div>
-              <div class="floating-tag tag-two"><span class="tag-icon">✚</span> Umuda ilk adım<small>Bilgi · Cesaret · Şefkat</small></div>
-            </div>
-          </div>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="s1" role="tabpanel"><h3>İlk ve Acil Yardım Teknikeri</h3><p>Üniversitelerin iki yıllık İlk ve Acil Yardım programından mezun olur. Hastane öncesi acil bakım veren sağlık profesyonelidir.</p><ul><li>Hasta ve yaralıyı değerlendirir</li><li>Yetkisi ve protokoller çerçevesinde acil bakım uygular</li><li>Nakil boyunca durumu izler ve hastaneye bilgi aktarır</li></ul></div>
+          <div class="tab-pane fade" id="s2" role="tabpanel"><h3>Acil Tıp Teknisyeni</h3><p>Sağlık meslek liselerinin acil tıp teknisyenliği alanından yetişir. Ambulans ekibinin önemli bir üyesidir.</p><ul><li>Temel acil bakım uygulamalarında görev alır</li><li>Hastanın güvenle taşınmasını sağlar</li><li>Ambulansın ve ekipmanın hazır tutulmasına katkı verir</li></ul></div>
+          <div class="tab-pane fade" id="s3" role="tabpanel"><h3>Paramedikliğe giden yol</h3><ol><li>Liseyi tamamla</li><li>Üniversite sınavında ön lisans tercihini yap</li><li>İlk ve Acil Yardım programını uygulamalı derslerle bitir</li><li>Eğitimini güncel tut; meslek sürekli öğrenmek ister</li></ol></div>
         </div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <section class="stats-band">
-    <div class="container">
-      <div class="row g-3">
-        <div class="col-6 col-lg-3"><div class="stat"><strong>7/24</strong><span>Kesintisiz görev</span></div></div>
-        <div class="col-6 col-lg-3"><div class="stat"><strong>112</strong><span>Acil çağrı numarası</span></div></div>
-        <div class="col-6 col-lg-3"><div class="stat"><strong>1</strong><span>Öncelik: insan hayatı</span></div></div>
-        <div class="col-6 col-lg-3"><div class="stat"><strong>365</strong><span>Gün özveri ve emek</span></div></div>
+<!-- ========== VAKA YOLCULUĞU ========== -->
+<section class="bolum koyu" id="gorev">
+  <div class="container">
+    <div class="belir">
+      <h2>Bir vakanın yolculuğu</h2>
+      <p class="bolum-alt">Telefonun çalmasından hastanın hastaneye teslimine kadar yedi durak. Numaralara dokun ya da ambulansın ilerlemesini izle.</p>
+    </div>
+    <div class="rota">
+      <div class="rota-hat">
+        <div class="rota-dolu" id="rotaDolu"></div>
+        <svg class="rota-arac" id="rotaArac" viewBox="0 0 62 36" aria-hidden="true"><rect x="2" y="4" width="38" height="24" rx="4" fill="#fff"/><path d="M40 10h11l9 10v8H40z" fill="#fff"/><path d="M43 13h7l5 7H43z" fill="#14243f"/><rect x="2" y="19" width="58" height="4" fill="#e0243a"/><rect class="lamba-k" x="22" y="0" width="7" height="5" fill="#ff3b50"/><rect class="lamba-m" x="30" y="0" width="7" height="5" fill="#2f7bff"/><circle cx="14" cy="29" r="6" fill="#000"/><circle cx="48" cy="29" r="6" fill="#000"/></svg>
+      </div>
+      <div class="duraklar" id="duraklar"></div>
+    </div>
+    <div class="durak-bilgi" id="durakBilgi" aria-live="polite">
+      <h3 id="durakBaslik">Çağrı</h3>
+      <p id="durakMetin" class="mb-0"></p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-outline-light" id="oncekiDurak" type="button">Önceki</button>
+      <button class="btn btn-fosfor" id="oynat" type="button">Duraklat</button>
+      <button class="btn btn-outline-light" id="sonrakiDurak" type="button">Sonraki</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AMBULANS ÇANTASI ========== -->
+<section class="bolum">
+  <div class="container">
+    <div class="belir mb-4"><h2>Ambulansta neler var?</h2><p class="bolum-alt">Kartı çevirmek için üzerine dokun.</p></div>
+    <div class="row g-3" id="ekipman"></div>
+  </div>
+</section>
+
+<!-- ========== 112 ========== -->
+<section class="bolum koyu" id="ilkyardim">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 belir soldan">
+        <h2>Acil durumda 112'yi doğru ara</h2>
+        <p class="bolum-alt mb-4">Sakin kalmak ve doğru sırayla hareket etmek, ekibin sana daha hızlı ulaşmasını sağlar.</p>
+        <div class="adim"><b>1</b><div><h3>Güvenliği sağla</h3><p>Trafik, yangın, elektrik ya da gaz tehlikesi varsa yaklaşma. Kendini riske atma.</p></div></div>
+        <div class="adim"><b>2</b><div><h3>112'yi ara</h3><p>Açık adresi ya da belirgin bir noktayı, ne olduğunu ve kaç kişinin etkilendiğini söyle.</p></div></div>
+        <div class="adim"><b>3</b><div><h3>Telefonu kapatma</h3><p>Hoparlörü aç, soruları yanıtla ve görevlinin yönlendirmelerini uygula.</p></div></div>
+        <div class="adim"><b>4</b><div><h3>Ekibe yol aç</h3><p>Kapıyı aç, mümkünse birini karşılamaya gönder, hastanın ilaçlarını hazırla.</p></div></div>
+        <a class="btn btn-kirmizi" href="tel:112"><svg class="ik me-1"><use href="#i-tel"/></svg> Gerçek acil durumda: 112</a>
+      </div>
+      <div class="col-lg-5 belir sagdan">
+        <div class="telefon">
+          <div class="telefon-ust"><b>112</b><span class="small text-secondary">Örnek görüşme, gerçek arama yapılmaz</span></div>
+          <div class="sohbet" id="sohbet" aria-live="polite"></div>
+          <button class="btn btn-fosfor w-100" id="konusmaOynat" type="button">Örnek görüşmeyi oynat</button>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <main>
-    <section class="section-pad" id="hakkinda">
-      <div class="container">
-        <div class="row align-items-end mb-5">
-          <div class="col-lg-7 reveal">
-            <div class="section-kicker">8 Eylül · Dünya Paramedik Günü</div>
-            <h2 class="section-title">Bir üniformanın ardında,<br>kocaman bir yürek var.</h2>
-          </div>
-          <div class="col-lg-5 reveal"><p class="section-lead mb-0">Dünya Paramedik Günü, acil sağlık hizmetlerinde görev alan paramediklerin toplum sağlığına katkısını görünür kılmak ve özverili çalışmalarına teşekkür etmek için anılır.</p></div>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">♡</div><h3>İnsan odaklı yaklaşım</h3><p>Her vaka bir istatistik değil, bir insanın ve ailesinin hayatıdır. Empati ve saygı, müdahalenin ayrılmaz parçasıdır.</p></article></div>
-          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">✚</div><h3>Bilgi ve hızlı karar</h3><p>Paramedikler, eğitim ve klinik becerilerini kullanarak olay yerinde hızlı, dikkatli ve ekip koordinasyonuna dayalı kararlar verir.</p></article></div>
-          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">◈</div><h3>Güven ve dayanışma</h3><p>Ambulans ekibinden hastaneye uzanan süreçte iletişim, ekip çalışması ve güvenli yaklaşım hayatidir.</p></article></div>
-        </div>
+<!-- ========== KALP MASAJI ========== -->
+<section class="bolum acik" id="ritim">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 belir soldan">
+        <h2>Kalp masajında ritmi yakala</h2>
+        <p class="bolum-alt">Yetişkin biri yanıt vermiyorsa ve normal nefes almıyorsa:</p>
+        <ol class="ps-3">
+          <li class="mb-2">Ortamın güvenli olduğundan emin ol, omuzlarına dokunup seslen.</li>
+          <li class="mb-2">Yanıt yoksa hemen <strong>112</strong>'yi ara ve hoparlörü aç.</li>
+          <li class="mb-2">Nefesini kontrol et. Hırıltılı, düzensiz iç çekmeler normal nefes değildir.</li>
+          <li class="mb-2">Ellerini göğsün ortasına koy, dirseklerini kırmadan <strong>5–6 cm</strong> bastır ve göğsün geri yükselmesine izin ver.</li>
+          <li class="mb-2">Dakikada <strong>100–120</strong> bası yap. Eğitimliysen 30 basıdan sonra 2 soluk ver.</li>
+          <li class="mb-2">Otomatik defibrilatör (OED) varsa aç ve sesli talimatlarını izle.</li>
+        </ol>
+        <div class="uyari"><strong>Önemli:</strong> Bu araç yalnızca ritmi tanıtır. Sağlıklı bir insanın üzerinde kalp masajı denemeyin; uygulamayı sertifikalı ilk yardım eğitiminde maket üzerinde öğrenin.</div>
       </div>
-    </section>
-
-    <section class="section-pad pt-0" id="gorevler">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-5 reveal">
-            <div class="section-kicker">Sahadaki güç</div>
-            <h2 class="section-title">Paramedikler<br>ne yapar?</h2>
-            <p class="section-lead">Acil sağlık hizmeti, yalnızca hastayı taşımaktan ibaret değildir. Süreç; güvenlik, değerlendirme, müdahale ve doğru merkeze naklin bir bütünüdür.</p>
+      <div class="col-lg-6 belir buyu">
+        <div class="koc">
+          <div class="btn-group" role="group" aria-label="Uygulama biçimi">
+            <input type="radio" class="btn-check" name="mod" id="modBasi" value="basi" checked>
+            <label class="btn btn-outline-light btn-sm" for="modBasi">Sadece bası</label>
+            <input type="radio" class="btn-check" name="mod" id="modSoluk" value="soluk">
+            <label class="btn btn-outline-light btn-sm" for="modSoluk">30 : 2 (eğitimliyim)</label>
           </div>
-          <div class="col-lg-7">
-            <div class="row g-3">
-              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⌖</div><h3>Olay yeri değerlendirmesi</h3><p>Önce çevre ve ekip güvenliğini sağlar, hastanın durumunu sistematik biçimde değerlendirir.</p></article></div>
-              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">♡</div><h3>Acil müdahale</h3><p>Yetki, eğitim ve protokoller çerçevesinde gerekli acil bakım uygulamalarını gerçekleştirir.</p></article></div>
-              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⌁</div><h3>Hasta takibi</h3><p>Hastanın durumundaki değişiklikleri izler ve bakım sürecini buna göre yönetir.</p></article></div>
-              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⇢</div><h3>Güvenli nakil</h3><p>Uygun sağlık kuruluşuna nakli koordine eder, sağlık ekibine doğru bilgi aktarır.</p></article></div>
-            </div>
+          <div class="kalp-alan" id="kalpAlan"><div class="kalp" id="kalp">0</div></div>
+          <p class="fs-5 fw-bold mb-1" id="ritimDurum" aria-live="polite">Hazır olunca başlat</p>
+          <p class="text-secondary small mb-3">Tempo: dakikada 110 bası · Süre: <span id="ritimSure">0:00</span></p>
+          <button class="btn btn-kirmizi px-4" id="ritimDugme" type="button">Ritmi başlat</button>
+          <div class="form-check form-switch d-inline-block ms-3 align-middle">
+            <input class="form-check-input" type="checkbox" id="ses" checked>
+            <label class="form-check-label" for="ses">Sesli</label>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section-pad dark-section" id="ilk-yardim">
-      <div class="container position-relative">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 reveal">
-            <div class="section-kicker">Toplum için küçük bir rehber</div>
-            <h2 class="section-title">Acil durumda<br>doğru adım, fark yaratır.</h2>
-            <p class="section-lead">Bir acil durumla karşılaştığında sakin kalmak ve doğru sırayla hareket etmek önemlidir. Kendi güvenliğini tehlikeye atma; profesyonel yardım gelene kadar güvenli şekilde destek ol.</p>
-            <div class="step-list">
-              <div class="step"><div class="step-number">01</div><div><h3>Önce güvenliği sağla</h3><p>Kendini, çevredekileri ve olay yerindeki kişiyi ek bir tehlikeye maruz bırakma.</p></div></div>
-              <div class="step"><div class="step-number">02</div><div><h3>112 Acil Çağrı Merkezi'ni ara</h3><p>Konumu, olayın ne olduğunu, etkilenen kişi sayısını ve gözlemlediğin durumu açıkça aktar.</p></div></div>
-              <div class="step"><div class="step-number">03</div><div><h3>Görevlinin yönlendirmelerini izle</h3><p>Telefonu kapatma; soruları yanıtla ve yönlendirmeleri takip et. Bilmediğin bir uygulamayı deneme.</p></div></div>
-              <div class="step"><div class="step-number">04</div><div><h3>Ekiplere alan aç</h3><p>Ambulansın ulaşımını kolaylaştır, kalabalığı uzak tut ve ekip geldiğinde bilgileri paylaş.</p></div></div>
-            </div>
-          </div>
-          <div class="col-lg-5 offset-lg-1 reveal">
-            <div class="callout">
-              <div class="mb-3" style="font-size:35px">☎</div>
-              <h3>112'yi aramaktan çekinme.</h3>
-              <p>Hayati tehlike oluşturan acil durumlarda Türkiye'de tek numara 112'dir. Gereksiz aramalardan kaçın; hattı gerçekten yardıma ihtiyacı olanlar için açık tut.</p>
-              <a class="btn" href="tel:112">112'yi ara <span aria-hidden="true">↗</span></a>
-              <hr style="border-color:rgba(255,255,255,.25);margin:25px 0">
-              <small style="color:rgba(255,255,255,.78)">Bu içerik genel bilgilendirme amaçlıdır; profesyonel eğitim ve 112 görevlilerinin yönlendirmelerinin yerine geçmez.</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad" style="background:var(--cream)">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-lg-7 reveal">
-            <div class="section-kicker">Doğru bilinen yanlışlar</div>
-            <h2 class="section-title">Acil sağlık hakkında<br>bilmen gerekenler.</h2>
-            <p class="section-lead">Doğru bilgi, doğru davranışın ilk adımıdır. Acil durumlarda kulaktan dolma bilgiler yerine güvenilir yönlendirmeleri esas al.</p>
-          </div>
-        </div>
-        <div class="row g-3">
-          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“112'yi ararken önce adresi söylemeliyim.”</h3><p>Konumunu mümkün olduğunca açık belirt. Görevlinin sorularını sırayla yanıtla ve telefonu onun yönlendirmesi olmadan kapatma.</p></div></div>
-          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“Kalabalık olmak yardım etmek demektir.”</h3><p>Olay yerinde kalabalık ve karmaşa ekiplerin çalışmasını zorlaştırabilir. Alan açmak ve güvenliği korumak da yardımdır.</p></div></div>
-          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“Her müdahaleyi herkes yapabilir.”</h3><p>Yalnızca eğitimini aldığın ve güvenli biçimde uygulayabildiğin desteği ver. Acil çağrı görevlisinin talimatlarını izle.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad" id="bilgi">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-5 reveal">
-            <div class="section-kicker">Kendini dene</div>
-            <h2 class="section-title">Acil durum<br>bilgin ne durumda?</h2>
-            <p class="section-lead">Kısa bilgi testini çöz. Küçük bir hatırlatma, gerçek hayatta büyük fark yaratabilir.</p>
-          </div>
-          <div class="col-lg-7 reveal">
-            <div class="quiz-wrap">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="section-kicker">Mini bilgi testi</span>
-                <span class="badge rounded-pill text-bg-light px-3 py-2" id="quizProgress">Soru 1 / 3</span>
-              </div>
-              <h3 class="h4 fw-bold mb-3" id="question">Acil bir durumda Türkiye'de hangi numara aranmalıdır?</h3>
-              <div id="options">
-                <button class="quiz-option" data-answer="false">155</button>
-                <button class="quiz-option" data-answer="true">112</button>
-                <button class="quiz-option" data-answer="false">118</button>
-              </div>
-              <div class="quiz-feedback" id="feedback" aria-live="polite"></div>
-              <div class="d-flex justify-content-between align-items-center mt-3">
-                <span class="text-secondary small" id="scoreText">Doğru cevap: 0</span>
-                <button class="btn btn-danger btn-sm" id="nextQuestion" disabled>Sonraki soru →</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="quote-section">
-      <div class="container">
-        <div class="quote-box reveal">
-          <div class="quote-mark">“</div>
-          <blockquote>“Bazen bir ses, bir dokunuş, doğru zamanda gelen bir yardım… Bir hayatın yeniden başlaması demektir.”</blockquote>
-          <p>Hayat kurtaran tüm paramediklere teşekkürler.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <a class="navbar-brand mb-3" href="#anasayfa"><span class="brand-mark">+</span> PARAMEDİK<span style="color:#ff6572">.</span></a>
-          <p>İnsan hayatına adanmış emeğe saygıyla… Dünya Paramedik Günü kutlu olsun. Bilinçli toplum, güçlü acil sağlık hizmetlerinin en önemli destekçilerindendir.</p>
-        </div>
-        <div class="col-6 col-lg-3">
-          <h6 class="text-white fw-bold mb-3">Hızlı bağlantılar</h6>
-          <ul class="list-unstyled d-grid gap-2">
-            <li><a href="#hakkinda">Günün anlamı</a></li><li><a href="#gorevler">Paramediklerin görevleri</a></li><li><a href="#ilk-yardim">Acil durumda ilk adımlar</a></li><li><a href="#bilgi">Bilgi testi</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-lg-3">
-          <h6 class="text-white fw-bold mb-3">Önemli bilgi</h6>
-          <p class="mb-2">Türkiye Acil Çağrı Merkezi</p>
-          <a href="tel:112" class="text-white fw-bold" style="font-size:28px">112</a>
-        </div>
-      </div>
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>© <span id="year"></span> Dünya Paramedik Günü · Farkındalık çalışması</span>
-        <span>Saygı, bilgi ve yaşam için.</span>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <button class="back-top" id="backTop" aria-label="Sayfanın başına dön">↑</button>
+<!-- ========== YOL VER ========== -->
+<section class="bolum" id="yolver">
+  <div class="container">
+    <div class="belir mb-4"><h2>Siren duyunca yol ver</h2><p class="bolum-alt">Trafikte açılan her metre, ambulansa zaman kazandırır. İki şeritli yolda soldakiler sola, sağdakiler sağa yanaşır ve ortada bir koridor oluşur.</p></div>
+    <div class="kavsak belir buyu" id="kavsak" role="img" aria-label="Araçların iki yana çekilip ambulansa yol açtığı animasyon">
+      <div class="arac ust" style="left:12%;background:#6fb4ff"></div>
+      <div class="arac ust" style="left:45%;background:#ffd84d"></div>
+      <div class="arac ust" style="left:74%;background:#b9c4d6"></div>
+      <div class="arac alt" style="left:4%;background:#f58a5b"></div>
+      <div class="arac alt" style="left:33%;background:#b9c4d6"></div>
+      <div class="arac alt" style="left:66%;background:#5fd0a0"></div>
+      <div class="arac amb-ust"><i></i><i></i></div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+      <button class="btn btn-kirmizi" id="siren" type="button">Sireni başlat</button>
+      <span class="fw-bold" id="sirenDurum" aria-live="polite">Trafik sıkışık, ambulans bekliyor.</span>
+    </div>
+  </div>
+</section>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    $(function () {
-      // Yıl bilgisi
-      $("#year").text(new Date().getFullYear());
+<!-- ========== DOĞRU / YANLIŞ ========== -->
+<section class="bolum acik">
+  <div class="container">
+    <div class="belir mb-4"><h2>Doğru bilinen yanlışlar</h2><p class="bolum-alt">Kartı çevir, doğrusunu gör.</p></div>
+    <div class="row g-3" id="yanlislar"></div>
+  </div>
+</section>
 
-      // Kaydırma davranışları
-      function handleScroll() {
-        const y = $(window).scrollTop();
-        $("#mainNav").toggleClass("scrolled", y > 30);
-        $("#backTop").stop(true, true).fadeToggle(250, y > 500);
-        $(".reveal").each(function () {
-          if ($(this).offset().top < y + $(window).height() - 70) {
-            $(this).addClass("visible");
-          }
-        });
-      }
-      $(window).on("scroll", handleScroll);
-      handleScroll();
+<!-- ========== TEST ========== -->
+<section class="bolum" id="test">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center belir"><h2>Bilgini sına</h2><p class="bolum-alt mx-auto">Sekiz kısa soru. Her yanıttan sonra açıklamasını göreceksin.</p></div>
+      <div class="col-lg-8 belir buyu">
+        <div class="test" id="testKutu">
+          <div class="d-flex justify-content-between small fw-bold mb-2"><span id="soruNo"></span><span id="puan"></span></div>
+          <div class="progress mb-4"><div class="progress-bar progress-bar-striped progress-bar-animated" id="testCubuk" style="width:0"></div></div>
+          <h3 id="soru"></h3>
+          <div id="secenekler"></div>
+          <p class="mt-3 mb-0 fw-semibold" id="aciklama" aria-live="polite"></p>
+          <div class="text-end mt-3"><button class="btn btn-kirmizi" id="ileri" type="button" disabled>Sonraki soru</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      // Mobil menüden bağlantı seçilince menüyü kapat
-      $(".navbar-nav .nav-link, .navbar-nav .btn").on("click", function () {
-        const menu = document.getElementById("navMenu");
-        if (menu && menu.classList.contains("show")) {
-          bootstrap.Collapse.getOrCreateInstance(menu).hide();
-        }
-      });
+<!-- ========== TEŞEKKÜR DUVARI ========== -->
+<section class="bolum koyu" id="tesekkur">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 belir soldan">
+        <h2>Teşekkürünü bırak</h2>
+        <p class="bolum-alt">Paramediklere bir not yaz. Notun yalnızca bu cihazda ve bu tarayıcıda görünür.</p>
+        <form id="notForm" novalidate>
+          <label class="form-label" for="ad">Adın (isteğe bağlı)</label>
+          <input class="form-control mb-3" id="ad" maxlength="30" autocomplete="off">
+          <label class="form-label" for="mesaj">Mesajın</label>
+          <textarea class="form-control" id="mesaj" rows="3" maxlength="160" required></textarea>
+          <div class="invalid-feedback">Panoya asmak için birkaç kelime yaz.</div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="small text-secondary" id="karakter">0 / 160</span>
+            <button class="btn btn-fosfor" type="submit">Panoya as</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-3 duvar" id="duvar">
+          <div class="col-sm-6 col-md-4"><div class="not">Gece gündüz demeden yola çıktığınız için teşekkürler.<small>Örnek not</small></div></div>
+          <div class="col-sm-6 col-md-4"><div class="not">En korktuğumuz anda sakin sesiniz bize güç veriyor.<small>Örnek not</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-      // Sayfa başına dön
-      $("#backTop").on("click", function () {
-        $("html, body").animate({ scrollTop: 0 }, 650);
-      });
+<!-- ========== ALT ========== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6"><p class="marka mb-2"><span class="marka-ik"><svg class="ik"><use href="#i-nabiz"/></svg></span>PARAMEDİK</p><p class="mb-0">İnsan hayatına adanmış emeğe saygıyla. Dünya Paramedik Günü kutlu olsun.</p></div>
+      <div class="col-6 col-md-3"><p class="text-white fw-bold mb-2">Sayfada gez</p><a class="d-block" href="#anlam">Günün anlamı</a><a class="d-block" href="#tarih">Tarihçe</a><a class="d-block" href="#test">Bilgi testi</a></div>
+      <div class="col-6 col-md-3"><p class="text-white fw-bold mb-1">Acil Çağrı Merkezi</p><a href="tel:112" class="fw-bold" style="font-family:var(--baslik);font-size:3rem">112</a></div>
+    </div>
+    <hr>
+    <p class="small mb-0">© <span id="yil">2026</span> Farkındalık çalışması. Bu içerik genel bilgilendirme amaçlıdır; ilk yardım eğitiminin ve 112 görevlisinin yönlendirmesinin yerine geçmez.</p>
+  </div>
+</footer>
 
-      // Mini bilgi testi
-      const questions = [
-        {
-          q: "Acil bir durumda Türkiye'de hangi numara aranmalıdır?",
-          options: ["155", "112", "118"],
-          correct: 1,
-          explanation: "Doğru! Türkiye'de acil çağrılar 112 üzerinden karşılanır."
-        },
-        {
-          q: "Acil bir olay yerinde ilk öncelik nedir?",
-          options: ["Hemen kalabalığa karışmak", "Olay yerinin güvenliğini değerlendirmek", "Fotoğraf çekmek"],
-          correct: 1,
-          explanation: "Doğru! Önce kendi güvenliğini, çevrenin ve olay yerinin güvenliğini değerlendir."
-        },
-        {
-          q: "112 ile görüşürken ne yapılmalıdır?",
-          options: ["Sorulara açık yanıt verip görevlinin yönlendirmesini izlemek", "Konuşmayı hemen bitirmek", "Aynı anda farklı numaraları aramak"],
-          correct: 0,
-          explanation: "Doğru! Konumu ve durumu açıkça aktar, görevlinin yönlendirmelerini takip et."
-        }
-      ];
-      let current = 0, score = 0, answered = false;
+<button class="yukari" id="yukari" type="button" aria-label="Sayfanın başına dön"><svg class="ik"><use href="#i-yukari"/></svg></button>
 
-      function renderQuestion() {
-        const item = questions[current];
-        answered = false;
-        $("#question").text(item.q);
-        $("#quizProgress").text("Soru " + (current + 1) + " / " + questions.length);
-        $("#feedback").text("").removeClass("good bad");
-        $("#nextQuestion").prop("disabled", true).text(current === questions.length - 1 ? "Testi bitir →" : "Sonraki soru →");
-        $("#options").empty();
-        item.options.forEach(function (option, index) {
-          $("<button>", {
-            type: "button",
-            class: "quiz-option",
-            text: option,
-            "data-index": index
-          }).appendTo("#options");
-        });
-        $("#scoreText").text("Doğru cevap: " + score);
-      }
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+  <div class="toast text-bg-success border-0" id="bildirim" role="status" aria-live="polite"><div class="toast-body fw-bold">Notun panoya asıldı. Teşekkürler!</div></div>
+</div>
 
-      $("#options").on("click", ".quiz-option", function () {
-        if (answered) return;
-        answered = true;
-        const chosen = Number($(this).attr("data-index"));
-        const item = questions[current];
-        $(".quiz-option").prop("disabled", true);
-        $(".quiz-option").eq(item.correct).addClass("selected");
-        if (chosen === item.correct) {
-          score++;
-          $("#feedback").text(item.explanation).addClass("good");
-        } else {
-          $(this).addClass("selected");
-          $("#feedback").text("Bu kez olmadı. Doğru yanıt: " + item.options[item.correct] + ".").addClass("bad");
-        }
-        $("#scoreText").text("Doğru cevap: " + score);
-        $("#nextQuestion").prop("disabled", false);
-      });
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+$(function () {
+  const $pencere = $(window);
+  const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#yil").text(new Date().getFullYear());
 
-      $("#nextQuestion").on("click", function () {
-        if (!answered) return;
-        if (current < questions.length - 1) {
-          current++;
-          renderQuestion();
-        } else {
-          $("#question").text("Test tamamlandı!");
-          $("#options").empty();
-          $("#feedback").removeClass("bad").addClass("good").text("Sonuç: " + score + " / " + questions.length + " doğru. Öğrenmeye ve farkındalık oluşturmaya devam et!");
-          $("#quizProgress").text("Tamamlandı");
-          $("#nextQuestion").prop("disabled", false).text("Yeniden çöz");
-          $("#nextQuestion").off("click").on("click", function () {
-            current = 0; score = 0;
-            $(this).off("click").on("click", arguments.callee);
-            renderQuestion();
-          });
-        }
-      });
+  /* ---------- 1) EKG çizgisi ve şehir ---------- */
+  const vurus = "h40l8-8 8 8h24l6 8 10-46 10 62 8-24h26q10-18 20 0h40";
+  $("#ekgYol").attr("d", "M0 50" + vurus.repeat(5));
+
+  let binalar = "";
+  const yukseklik = [60, 95, 45, 110, 70, 125, 55, 85, 40, 100];
+  for (let i = 0; i < 30; i++) {              // 1200 birimde bir tekrar eder
+    const h = yukseklik[i % 10], x = i * 80;
+    binalar += '<rect x="' + x + '" y="' + (130 - h) + '" width="66" height="' + h + '" fill="#1b2b4a"/>';
+    for (let y = 140 - h; y < 118; y += 18) {
+      binalar += '<rect x="' + (x + 12) + '" y="' + y + '" width="10" height="8" fill="#d7f23c" opacity=".35"/>' +
+                 '<rect x="' + (x + 40) + '" y="' + y + '" width="10" height="8" fill="#6fb4ff" opacity=".3"/>';
+    }
+  }
+  $("#sehir").html(binalar);
+
+  // Akan yazıyı kesintisiz döndürmek için bir kez kopyala
+  $("#seritIc").append($("#seritIc").children().clone());
+
+  // Monitör değerleri
+  const rastgele = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  setInterval(function () {
+    $("#mNabiz").text(rastgele(70, 76));
+    $("#mOks").text(rastgele(97, 99));
+    $("#mSol").text(rastgele(14, 17));
+  }, 2000);
+
+  /* ---------- 2) Geri sayım (8 Temmuz, Türkiye saati) ---------- */
+  function sayacGuncelle() {
+    const simdi = Date.now();
+    let yil = new Date().getFullYear();
+    const gunBasi = y => Date.UTC(y, 6, 7, 21, 0, 0);   // ay 6 = Temmuz
+    if (simdi >= gunBasi(yil) + 86400000) yil++;
+    const kalan = gunBasi(yil) - simdi;
+    if (kalan <= 0) {
+      $("#sayacBaslik").text("Bugün Dünya Paramedik Günü. Kutlu olsun!");
+      $("#sayac").hide();
+      return;
+    }
+    const iki = n => String(n).padStart(2, "0");
+    $("#sGun").text(Math.floor(kalan / 86400000));
+    $("#sSaat").text(iki(Math.floor(kalan / 3600000) % 24));
+    $("#sDk").text(iki(Math.floor(kalan / 60000) % 60));
+    $("#sSn").text(iki(Math.floor(kalan / 1000) % 60));
+  }
+  sayacGuncelle();
+  setInterval(sayacGuncelle, 1000);
+
+  /* ---------- 3) Vaka yolculuğu ---------- */
+  const duraklar = [
+    ["Çağrı", "112 görevlisi adresi ve durumu sorar, aciliyeti belirler. Görevlendirilen ekibe bilgi iletilir."],
+    ["Yola çıkış", "Ekip hızla araca geçer. Yolda olası senaryoya göre görev paylaşımı yapar."],
+    ["Olay yeri güvenliği", "Hastaya yaklaşmadan önce trafik, yangın, elektrik gibi tehlikeler kontrol edilir."],
+    ["Değerlendirme", "Bilinç, solunum ve dolaşım sistematik biçimde incelenir; öykü alınır, yaşamsal bulgular ölçülür."],
+    ["Müdahale", "Protokollere ve yetkilere uygun acil bakım uygulanır. Gerekirse komuta merkezinden hekim danışmanlığı alınır."],
+    ["Güvenli nakil", "Hasta sabitlenip sedyeyle araca alınır. Yol boyunca durumu takip edilir."],
+    ["Hastaneye devir", "Acil servis ekibine yapılanlar ve gözlemler aktarılır. Araç temizlenir, eksikler tamamlanır ve sıradaki çağrıya hazır olunur."]
+  ];
+  let durak = 0, rotaZaman = null, rotaAcik = !azHareket, rotaGorunur = false;
+
+  duraklar.forEach(function (d, i) {
+    $("<button>", { type: "button", class: "durak", text: i + 1, "aria-label": (i + 1) + ". durak: " + d[0] })
+      .appendTo("#duraklar").on("click", function () { durakGoster(i); rotaDurdur(); });
+  });
+
+  function durakGoster(i) {
+    durak = (i + duraklar.length) % duraklar.length;
+    const yuzde = durak / (duraklar.length - 1) * 100;
+    $("#rotaDolu").css("width", yuzde + "%");
+    $("#rotaArac").css("left", yuzde + "%");
+    $(".durak").removeClass("aktif gecti").each(function (j) {
+      $(this).toggleClass("gecti", j < durak).toggleClass("aktif", j === durak);
     });
-  </script>
+    $("#durakBaslik").text(duraklar[durak][0]);
+    $("#durakMetin").text(duraklar[durak][1]);
+    $("#durakBilgi").removeClass("yeni");
+    void $("#durakBilgi")[0].offsetWidth;          // animasyonu baştan başlat
+    $("#durakBilgi").addClass("yeni");
+  }
+  function rotaZamanla() {
+    clearInterval(rotaZaman);
+    if (rotaAcik) rotaZaman = setInterval(function () { if (rotaGorunur) durakGoster(durak + 1); }, 4000);
+    $("#oynat").text(rotaAcik ? "Duraklat" : "Oynat");
+  }
+  function rotaDurdur() { rotaAcik = false; rotaZamanla(); }
+  $("#oynat").on("click", function () { rotaAcik = !rotaAcik; rotaZamanla(); });
+  $("#sonrakiDurak").on("click", function () { durakGoster(durak + 1); rotaDurdur(); });
+  $("#oncekiDurak").on("click", function () { durakGoster(durak - 1); rotaDurdur(); });
+  durakGoster(0);
+  rotaZamanla();
+
+  /* ---------- 4) Çevirmeli kartlar ---------- */
+  const ekipman = [
+    ["i-nabiz", "Monitör / defibrilatör", "Kalp ritmini izler, gerekli ritimlerde elektroşok verilmesini sağlar."],
+    ["i-tup", "Oksijen tüpü", "Solunum desteği gereken hastaya kontrollü oksijen verilir."],
+    ["i-steteskop", "Steteskop", "Akciğer ve kalp seslerini dinlemeye yarar."],
+    ["i-gosterge", "Tansiyon aleti", "Kan basıncı, dolaşım durumunun temel göstergelerinden biridir."],
+    ["i-sedye", "Sedye ve sabitleme", "Sedye, boyunluk ve tahtalar hastanın güvenle taşınmasına yardım eder."],
+    ["i-canta", "Acil müdahale çantası", "Hava yolu araçları, sargılar, serum setleri ve ilaçlar düzenli biçimde taşınır."]
+  ];
+  ekipman.forEach(function (e) {
+    $("#ekipman").append(
+      '<div class="col-6 col-lg-4 belir"><button type="button" class="cevir" aria-pressed="false"><span class="cevir-ic">' +
+      '<span class="yuz"><svg class="ik"><use href="#' + e[0] + '"/></svg><strong>' + e[1] + '</strong></span>' +
+      '<span class="yuz arka" aria-hidden="true">' + e[2] + '</span></span></button></div>');
+  });
+
+  const yanlislar = [
+    ["Baygın kişiye su içirmek iyi gelir.", "Bilinci kapalı birine yiyecek ya da içecek verilmez; soluk borusuna kaçabilir."],
+    ["Burun kanayınca baş geriye yatırılır.", "Hafifçe öne eğil ve burnun yumuşak kısmını 10 dakika kadar sık."],
+    ["Yanığa diş macunu ya da yoğurt sürülür.", "Yaklaşık 20 dakika akan serin suyun altında soğut. Üzerine bir şey sürme."],
+    ["Nöbet geçiren kişinin ağzına kaşık konur.", "Ağzına hiçbir şey koyma. Başını koru; nöbet 5 dakikayı geçerse 112'yi ara."],
+    ["Kazazede hemen araçtan çekilip çıkarılmalı.", "Yangın gibi yakın bir tehlike yoksa hareket ettirme; omurga zarar görebilir."],
+    ["Ambulans ekibi yalnızca hasta taşır.", "Paramedikler ve ATT'ler olay yerinde ve yolda acil sağlık bakımı verir."]
+  ];
+  yanlislar.forEach(function (y) {
+    $("#yanlislar").append(
+      '<div class="col-md-6 col-lg-4 belir"><button type="button" class="cevir" aria-pressed="false"><span class="cevir-ic">' +
+      '<span class="yuz"><span class="yanlis-etiket">Yanlış</span><strong>“' + y[0] + '”</strong><small>Doğrusunu görmek için dokun</small></span>' +
+      '<span class="yuz arka" aria-hidden="true"><span class="dogru-etiket">Doğrusu</span>' + y[1] + '</span></span></button></div>');
+  });
+
+  $(document).on("click", ".cevir", function () {
+    const acik = !$(this).hasClass("acik-kart");
+    $(this).toggleClass("acik-kart", acik).attr("aria-pressed", acik);
+    $(this).find(".yuz").eq(0).attr("aria-hidden", acik);
+    $(this).find(".arka").attr("aria-hidden", !acik);
+  });
+
+  /* ---------- 5) Örnek 112 görüşmesi ---------- */
+  const konusma = [
+    ["gorevli", "112 Acil Çağrı Merkezi, nasıl yardımcı olabilirim?"],
+    ["sen", "Bir adam yere yığıldı, yanıt vermiyor."],
+    ["gorevli", "Bulunduğunuz yeri tarif eder misiniz?"],
+    ["sen", "Cumhuriyet Parkı'nın ana girişi, çeşmenin yanı."],
+    ["gorevli", "Göğsüne bakın. Normal nefes alıyor mu?"],
+    ["sen", "Hayır, arada hırıltılı bir ses çıkarıyor."],
+    ["gorevli", "Telefonu hoparlöre alın. Ekip yönlendiriliyor, size kalp masajını anlatacağım."]
+  ];
+  let konusmaZaman = [];
+  $("#konusmaOynat").on("click", function () {
+    konusmaZaman.forEach(clearTimeout);
+    konusmaZaman = [];
+    $("#sohbet").empty();
+    const $d = $(this).prop("disabled", true).text("Görüşme sürüyor...");
+    konusma.forEach(function (k, i) {
+      konusmaZaman.push(setTimeout(function () {
+        const $b = $("<div>", { class: "balon " + k[0] })
+          .append($("<small>").text(k[0] === "sen" ? "Sen" : "112 görevlisi"), document.createTextNode(k[1]));
+        $("#sohbet").append($b).stop().animate({ scrollTop: $("#sohbet")[0].scrollHeight }, 300);
+        if (i === konusma.length - 1) $d.prop("disabled", false).text("Yeniden oynat");
+      }, 500 + i * 1500));
+    });
+  });
+
+  /* ---------- 6) Kalp masajı ritmi ---------- */
+  const ARALIK = 60000 / 110;
+  let calisiyor = false, bas = 0, ritimZaman, sureZaman, sn = 0, sesBaglami;
+
+  function bip(frekans) {
+    if (!$("#ses").is(":checked") || !sesBaglami) return;
+    const o = sesBaglami.createOscillator(), g = sesBaglami.createGain();
+    o.frequency.value = frekans;
+    g.gain.setValueAtTime(0.25, sesBaglami.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, sesBaglami.currentTime + 0.08);
+    o.connect(g); g.connect(sesBaglami.destination);
+    o.start(); o.stop(sesBaglami.currentTime + 0.09);
+  }
+  function vur() {
+    if (!calisiyor) return;
+    const soluklu = $("#modSoluk").is(":checked");
+    if (soluklu && bas >= 30) {                    // 2 kurtarıcı soluk molası
+      $("#kalp").addClass("soluk").text("2");
+      $("#ritimDurum").text("2 kurtarıcı soluk ver");
+      bip(440);
+      bas = 0;
+      ritimZaman = setTimeout(vur, 5000);
+      return;
+    }
+    bas++;
+    $("#kalp").removeClass("soluk").addClass("bas").text(bas);
+    $("#ritimDurum").text("Bastır ve bırak");
+    setTimeout(function () { $("#kalp").removeClass("bas"); }, 180);
+    const $dalga = $('<span class="dalga">').appendTo("#kalpAlan");
+    setTimeout(function () { $dalga.remove(); }, 600);
+    bip(880);
+    ritimZaman = setTimeout(vur, ARALIK);
+  }
+  function ritimDurdur() {
+    calisiyor = false;
+    clearTimeout(ritimZaman); clearInterval(sureZaman);
+    $("#kalp").removeClass("bas soluk");
+    $("#ritimDugme").text("Ritmi başlat");
+    $("#ritimDurum").text("Durduruldu");
+  }
+  $("#ritimDugme").on("click", function () {
+    if (calisiyor) { ritimDurdur(); return; }
+    const Ses = window.AudioContext || window.webkitAudioContext;
+    if (Ses) { sesBaglami = sesBaglami || new Ses(); sesBaglami.resume(); }
+    calisiyor = true; bas = 0; sn = 0;
+    $("#ritimSure").text("0:00");
+    $(this).text("Durdur");
+    sureZaman = setInterval(function () {
+      sn++;
+      $("#ritimSure").text(Math.floor(sn / 60) + ":" + String(sn % 60).padStart(2, "0"));
+    }, 1000);
+    vur();
+  });
+  $("input[name=mod]").on("change", function () { bas = 0; });
+
+  /* ---------- 7) Yol ver ---------- */
+  let sirenZaman;
+  $("#siren").on("click", function () {
+    const acik = $("#kavsak").hasClass("yol-acik");
+    clearTimeout(sirenZaman);
+    if (acik) {
+      $("#kavsak").removeClass("yol-acik");
+      $(this).text("Sireni başlat");
+      $("#sirenDurum").text("Trafik sıkışık, ambulans bekliyor.");
+    } else {
+      $("#kavsak").addClass("yol-acik");
+      $(this).text("Sahneyi sıfırla");
+      $("#sirenDurum").text("Sürücüler iki yana çekiliyor...");
+      sirenZaman = setTimeout(function () { $("#sirenDurum").text("Koridor açıldı, ambulans geçti!"); }, 3800);
+    }
+  });
+
+  /* ---------- 8) Bilgi testi (yanıt sırası: ilk seçenek doğru, ekranda karıştırılır) ---------- */
+  const sorular = [
+    ["Türkiye'de acil bir durumda hangi numara aranır?", ["112", "155", "118"], "Tüm acil çağrılar 112'de toplanır."],
+    ["Dünya Paramedik Günü ne zaman kutlanır?", ["8 Temmuz", "14 Mart", "12 Mayıs"], "8 Temmuz, Larrey'in doğum günüdür."],
+    ["Olay yerinde ilk olarak ne yapılmalı?", ["Ortamın güvenliği kontrol edilmeli", "Yaralı hemen taşınmalı", "Fotoğraf çekilmeli"], "Güvenli olmayan bir yerde sen de yaralanabilirsin."],
+    ["Yetişkinde kalp masajı hızı dakikada kaç olmalı?", ["100–120", "60–70", "150–180"], "Dakikada 100–120 bası önerilir."],
+    ["Yetişkinde göğüs ne kadar bastırılmalı?", ["5–6 cm", "1–2 cm", "9–10 cm"], "En az 5 cm, en fazla 6 cm."],
+    ["112 ile konuşurken ne yapmalısın?", ["Görevli yönlendirmeden kapatmamalı", "Adresi verip hemen kapatmalı", "Aynı anda başka yerleri aramalı"], "Görevli sana adım adım yardımcı olabilir."],
+    ["Burun kanamasında doğru duruş hangisi?", ["Başı hafifçe öne eğmek", "Başı geriye atmak", "Sırtüstü yatmak"], "Öne eğilmek kanın boğaza akmasını önler."],
+    ["Siren duyan bir sürücü ne yapmalı?", ["Güvenli biçimde kenara çekilip yol vermeli", "Hızlanıp ambulansın önünde gitmeli", "Ambulansın peşine takılmalı"], "Açılan koridor zaman kazandırır."]
+  ];
+  let sira = 0, dogruSayisi = 0, yanitlandi = false, bitti = false;
+
+  function karistir(dizi) {
+    const d = dizi.slice();
+    for (let i = d.length - 1; i > 0; i--) {
+      const j = rastgele(0, i);
+      [d[i], d[j]] = [d[j], d[i]];
+    }
+    return d;
+  }
+  function soruGoster() {
+    const s = sorular[sira];
+    yanitlandi = false;
+    $("#soruNo").text("Soru " + (sira + 1) + " / " + sorular.length);
+    $("#puan").text("Doğru: " + dogruSayisi);
+    $("#testCubuk").css("width", sira / sorular.length * 100 + "%");
+    $("#soru").text(s[0]);
+    $("#aciklama").text("");
+    $("#secenekler").empty();
+    karistir(s[1]).forEach(function (metin, i) {
+      $("<button>", { type: "button", class: "secenek", text: metin })
+        .css("animation-delay", i * 0.08 + "s").appendTo("#secenekler");
+    });
+    $("#ileri").prop("disabled", true).text(sira === sorular.length - 1 ? "Sonucu gör" : "Sonraki soru");
+  }
+  $("#secenekler").on("click", ".secenek", function () {
+    if (yanitlandi) return;
+    yanitlandi = true;
+    const s = sorular[sira], dogru = s[1][0], isabet = $(this).text() === dogru;
+    if (isabet) dogruSayisi++; else $(this).addClass("yanlis");
+    $(".secenek").prop("disabled", true).filter(function () { return $(this).text() === dogru; }).addClass("dogru");
+    $("#aciklama").text((isabet ? "Doğru! " : "Bu kez olmadı. ") + s[2]);
+    $("#puan").text("Doğru: " + dogruSayisi);
+    $("#testCubuk").css("width", (sira + 1) / sorular.length * 100 + "%");
+    $("#ileri").prop("disabled", false);
+  });
+  $("#ileri").on("click", function () {
+    if (bitti) { sira = 0; dogruSayisi = 0; bitti = false; soruGoster(); return; }
+    if (sira < sorular.length - 1) { sira++; soruGoster(); return; }
+    bitti = true;
+    const oran = dogruSayisi / sorular.length;
+    $("#soruNo").text("Tamamlandı");
+    $("#soru").text(oran >= 0.75 ? "Harika iş!" : "İyi bir başlangıç!");
+    $("#secenekler").html('<div class="sonuc-halka"><b></b></div>');
+    $(".sonuc-halka b").text(dogruSayisi + "/" + sorular.length);
+    $({ a: 0 }).animate({ a: oran * 360 }, {
+      duration: 1100,
+      step: function (a) { $(".sonuc-halka").css("background", "conic-gradient(#e0243a " + a + "deg,#dfe5ef 0)"); }
+    });
+    $("#aciklama").text("Kalıcı öğrenme için sertifikalı bir ilk yardım eğitimine katılabilirsin.");
+    $(this).text("Testi yeniden çöz");
+    if (oran >= 0.75 && !azHareket) konfeti();
+  });
+  function konfeti() {
+    const renkler = ["#e0243a", "#d7f23c", "#2f7bff", "#2ee6b8"];
+    for (let i = 0; i < 70; i++) {
+      $('<span class="konfeti">').css({
+        left: rastgele(0, 100) + "%",
+        background: renkler[i % 4],
+        animationDelay: Math.random() * 0.8 + "s"
+      }).appendTo("#testKutu").delay(3600).queue(function () { $(this).remove(); });
+    }
+  }
+  soruGoster();
+
+  /* ---------- 9) Teşekkür duvarı ---------- */
+  const oku = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* depolama kapalı olabilir */ } };
+  let notlar = [];
+  try { notlar = JSON.parse(oku("paramedik-notlar")) || []; } catch (e) { notlar = []; }
+
+  function notEkle(n, yeni) {
+    const $not = $("<div>", { class: "not" }).text(n.mesaj).append($("<small>").text(n.ad || "İsimsiz"));
+    $("<div>", { class: "col-sm-6 col-md-4" + (yeni ? " yeni" : "") }).append($not).prependTo("#duvar");
+  }
+  notlar.forEach(n => notEkle(n, false));
+
+  $("#mesaj").val(oku("paramedik-taslak") || "").on("input", function () {
+    $("#karakter").text(this.value.length + " / 160");
+    $(this).removeClass("is-invalid");
+    yaz("paramedik-taslak", this.value);
+  }).trigger("input");
+
+  $("#notForm").on("submit", function (olay) {
+    olay.preventDefault();
+    const n = { ad: $("#ad").val().trim(), mesaj: $("#mesaj").val().trim() };
+    if (!n.mesaj) { $("#mesaj").addClass("is-invalid").trigger("focus"); return; }
+    notlar.push(n);
+    notlar = notlar.slice(-12);
+    yaz("paramedik-notlar", JSON.stringify(notlar));
+    notEkle(n, true);
+    this.reset();
+    $("#mesaj").trigger("input");
+    bootstrap.Toast.getOrCreateInstance("#bildirim").show();
+  });
+
+  /* ---------- 10) Kaydırma animasyonları ---------- */
+  // Yalnızca ekranın altında kalanları gizle; JS çalışmazsa her şey görünür kalır
+  if (!azHareket) {
+    $(".belir").filter(function () { return $(this).offset().top > $pencere.scrollTop() + $pencere.height(); }).addClass("gizli");
+  }
+  function say($el) {
+    const hedef = Number($el.data("say"));
+    $({ v: hedef > 1000 ? 1900 : 0 }).animate({ v: hedef }, {
+      duration: 1600,
+      step: function (v) { $el.text(Math.floor(v)); },
+      complete: function () { $el.text(hedef); }
+    });
+  }
+
+  let bekliyor = false;
+  function kaydir() {
+    bekliyor = false;
+    const y = $pencere.scrollTop(), ekran = $pencere.height();
+    const toplam = $(document).height() - ekran;
+
+    $("#ilerleme").css("width", (toplam > 0 ? y / toplam * 100 : 0) + "%");
+    $("#menu").toggleClass("kaydi", y > 30);
+    if (y > 600) $("#yukari").stop(true, true).fadeIn(200); else $("#yukari").stop(true, true).fadeOut(200);
+
+    $(".belir.gizli").each(function () {
+      if ($(this).offset().top < y + ekran - 50) $(this).removeClass("gizli");
+    });
+    $("[data-say]").not(".sayildi").each(function () {
+      if ($(this).offset().top < y + ekran - 40) { $(this).addClass("sayildi"); if (!azHareket) say($(this)); }
+    });
+
+    // Zaman çizelgesi çizgisi
+    const $z = $("#zaman"), orta = y + ekran * 0.65;
+    const dolu = Math.max(0, Math.min(orta - $z.offset().top, $z.outerHeight() - 30));
+    $("#zamanDolu").height(dolu);
+    $(".olay").each(function () { $(this).toggleClass("gecti", $(this).offset().top < orta); });
+
+    // Vaka yolculuğu yalnızca görünürken ilerlesin
+    const g = $("#gorev").offset().top;
+    rotaGorunur = g < y + ekran * 0.6 && g + $("#gorev").outerHeight() > y + ekran * 0.4;
+
+    // Aktif menü bağlantısı
+    let aktif = "";
+    $("main section[id]").each(function () { if ($(this).offset().top - 130 <= y) aktif = "#" + this.id; });
+    $("#menu .nav-link").removeClass("aktif").filter('[href="' + aktif + '"]').addClass("aktif");
+  }
+  $pencere.on("scroll resize", function () {
+    if (!bekliyor) { bekliyor = true; requestAnimationFrame(kaydir); }
+  });
+  kaydir();
+
+  /* ---------- 11) Fare ile 3B eğilme ---------- */
+  if (!azHareket && window.matchMedia("(pointer: fine)").matches) {
+    $(".egim").on("mousemove", function (e) {
+      const r = this.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      $(this).css("transform", "perspective(700px) rotateX(" + (-y * 8) + "deg) rotateY(" + (x * 8) + "deg)");
+    }).on("mouseleave", function () { $(this).css("transform", ""); });
+  }
+
+  /* ---------- 12) Menü ve başa dön ---------- */
+  $("#menuIc .nav-link").on("click", function () {
+    if ($("#menuIc").hasClass("show")) bootstrap.Collapse.getOrCreateInstance("#menuIc").hide();
+  });
+  $("#menuIc").on("show.bs.collapse", function () { $("#menu").addClass("kaydi"); })
+              .on("hidden.bs.collapse", kaydir);
+  $("#yukari").on("click", function () { window.scrollTo({ top: 0, behavior: azHareket ? "auto" : "smooth" }); });
+});
+</script>
 </body>
 </html>
