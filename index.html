@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dünya Paramedik Günü: hayat kurtaran paramediklerin emeğini tanıyın, acil durumlarda doğru adımları öğrenin.">
+  <title>Dünya Paramedik Günü | Her Saniye, Bir Hayat</title>
+
+  <!-- Yalnızca Bootstrap, özel CSS ve jQuery kullanılmıştır. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101d35;
+      --navy-2: #172945;
+      --red: #e83d4d;
+      --red-dark: #c92d3d;
+      --cream: #f7f8fb;
+      --muted: #68758a;
+      --line: #e8ecf2;
+      --teal: #24b7a5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--navy); background: #fff; overflow-x: hidden; }
+    h1,h2,h3,h4,.display-font { font-family: Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
+    a { text-decoration: none; }
+    .navbar { padding: 18px 0; transition: .25s ease; }
+    .navbar.scrolled { background: rgba(16,29,53,.96); padding: 11px 0; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+    .navbar-brand { color: #fff; font-weight: 800; letter-spacing: -.04em; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width: 38px; height: 38px; display:grid; place-items:center; color:#fff; background:var(--red); border-radius:12px; font-size:22px; font-weight:800; }
+    .navbar .nav-link { color:rgba(255,255,255,.78); font-weight:600; font-size:14px; margin:0 8px; }
+    .navbar .nav-link:hover,.navbar .nav-link.active { color:#fff; }
+    .btn { border-radius: 12px; padding: 12px 19px; font-weight:700; transition:.2s ease; }
+    .btn-danger { background:var(--red); border-color:var(--red); box-shadow:0 9px 22px rgba(232,61,77,.22); }
+    .btn-danger:hover { background:var(--red-dark); border-color:var(--red-dark); transform:translateY(-2px); }
+    .btn-outline-light { border-width:1.5px; }
+    .hero { min-height: 740px; padding: 150px 0 95px; color:#fff; position:relative; overflow:hidden; background: radial-gradient(circle at 78% 45%, rgba(232,61,77,.22), transparent 28%), linear-gradient(120deg,#101d35 0%,#172945 58%,#1b2c49 100%); }
+    .hero:before { content:""; position:absolute; width:600px;height:600px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-130px;top:80px;box-shadow:0 0 0 55px rgba(255,255,255,.018),0 0 0 110px rgba(255,255,255,.014); }
+    .hero:after { content:"+"; position:absolute; color:rgba(255,255,255,.04); font-size:500px; font-weight:800; right:6%;top:5%;line-height:1; transform:rotate(12deg); }
+    .hero .container { position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#ff9aa4; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:25px;height:2px;background:var(--red); }
+    .hero h1 { font-size:clamp(3rem,6.6vw,5.8rem); line-height:1.02; font-weight:800; max-width:760px; margin:22px 0; }
+    .hero h1 span { color:#ff6572; }
+    .hero-copy { max-width:560px; color:rgba(255,255,255,.72); font-size:17px; line-height:1.8; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .hero-note { display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.62);font-size:13px;margin-top:45px; }
+    .pulse { width:9px;height:9px;border-radius:50%;background:#35d4b8;box-shadow:0 0 0 6px rgba(53,212,184,.13); }
+    .hero-visual { position:relative; z-index:2; max-width:470px; margin:10px auto 0; }
+    .visual-card { position:relative; min-height:480px; border-radius:34px; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035)); border:1px solid rgba(255,255,255,.17); box-shadow:0 30px 80px rgba(0,0,0,.24); display:flex;align-items:center;justify-content:center; }
+    .visual-card:before,.visual-card:after { content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:310px;height:310px; }
+    .visual-card:after { width:390px;height:390px; }
+    .medical-cross { position:relative;z-index:1;width:190px;height:190px;background:var(--red);border-radius:48px;display:grid;place-items:center;box-shadow:0 25px 65px rgba(232,61,77,.35);transform:rotate(-8deg); }
+    .medical-cross span { color:white;font-size:150px;line-height:.7;font-weight:500;transform:rotate(8deg); }
+    .floating-tag { position:absolute;z-index:3;background:#fff;color:var(--navy);padding:14px 17px;border-radius:15px;box-shadow:0 15px 40px rgba(0,0,0,.2);font-weight:800;font-size:13px; }
+    .floating-tag small { display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:3px; }
+    .tag-one { left:-28px;top:70px; }.tag-two { right:-25px;bottom:75px; }
+    .tag-icon { display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff0f1;color:var(--red);margin-right:8px;font-size:18px; }
+    .section-pad { padding:105px 0; }
+    .section-kicker { color:var(--red);font-weight:800;font-size:12px;letter-spacing:.15em;text-transform:uppercase; }
+    .section-title { font-size:clamp(2rem,4vw,3.35rem);font-weight:800;line-height:1.12;margin:13px 0 18px; }
+    .section-lead { color:var(--muted);font-size:16px;line-height:1.8;max-width:620px; }
+    .stats-band { background:var(--cream);padding:32px 0; }
+    .stat { text-align:center;padding:12px 20px; }
+    .stat strong { display:block;font-family:Arial, Helvetica, sans-serif;font-size:34px;font-weight:800;letter-spacing:-.05em; }
+    .stat span { color:var(--muted);font-size:13px;font-weight:600; }
+    .stat + .stat { border-left:1px solid #e1e6ee; }
+    .mission-card { border:1px solid var(--line);border-radius:22px;padding:28px;height:100%;transition:.25s ease;background:#fff; }
+    .mission-card:hover { transform:translateY(-7px);box-shadow:0 20px 45px rgba(16,29,53,.08);border-color:transparent; }
+    .icon-box { width:54px;height:54px;border-radius:16px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:25px;margin-bottom:22px; }
+    .mission-card h3 { font-size:19px;font-weight:800;margin-bottom:10px; }
+    .mission-card p { color:var(--muted);font-size:14px;line-height:1.75;margin:0; }
+    .dark-section { background:var(--navy);color:#fff;position:relative;overflow:hidden; }
+    .dark-section:before { content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.07);right:-180px;top:-150px;box-shadow:0 0 0 55px rgba(255,255,255,.02),0 0 0 110px rgba(255,255,255,.015); }
+    .dark-section .section-lead { color:rgba(255,255,255,.65); }
+    .step-list { position:relative;margin-top:35px; }
+    .step-list:before { content:"";position:absolute;left:22px;top:22px;bottom:30px;width:1px;background:rgba(255,255,255,.18); }
+    .step { display:flex;gap:20px;position:relative;margin-bottom:25px; }
+    .step-number { flex:0 0 45px;height:45px;border-radius:14px;background:rgba(232,61,77,.16);border:1px solid rgba(255,101,114,.35);color:#ff8791;display:grid;place-items:center;font-weight:800; }
+    .step h3 { font-size:17px;font-weight:800;margin:2px 0 6px; }
+    .step p { color:rgba(255,255,255,.62);font-size:14px;line-height:1.7;margin:0;max-width:500px; }
+    .callout { background:linear-gradient(135deg,#e83d4d,#c92d3d);border-radius:25px;padding:30px;color:white;box-shadow:0 20px 45px rgba(232,61,77,.2); }
+    .callout h3 { font-size:23px;font-weight:800; }
+    .callout p { color:rgba(255,255,255,.82);font-size:14px;line-height:1.7; }
+    .callout .btn { background:white;color:var(--red-dark);border:0; }
+    .myth-card { background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;height:100%; }
+    .myth-label { display:inline-block;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#fff0f1;color:var(--red); }
+    .myth-card h3 { font-size:18px;font-weight:800;margin:15px 0 8px; }
+    .myth-card p { color:var(--muted);font-size:14px;line-height:1.7;margin:0; }
+    .quiz-wrap { background:var(--cream);border-radius:28px;padding:34px; }
+    .quiz-option { display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:15px 17px;border-radius:13px;margin-top:10px;color:var(--navy);font-weight:600;transition:.2s; }
+    .quiz-option:hover { border-color:var(--red);background:#fff8f8; }
+    .quiz-option.selected { border-color:var(--red);background:#fff0f1; }
+    .quiz-feedback { min-height:28px;font-size:14px;font-weight:700;margin-top:15px; }
+    .quiz-feedback.good { color:#159b7f; }.quiz-feedback.bad { color:var(--red); }
+    .quote-section { padding:85px 0;background:#fff; }
+    .quote-box { max-width:850px;margin:auto;text-align:center; }
+    .quote-mark { color:var(--red);font-size:68px;line-height:.7;font-family:Georgia,serif; }
+    .quote-box blockquote { font-family:Arial, Helvetica, sans-serif;font-size:clamp(1.5rem,3.3vw,2.6rem);font-weight:800;line-height:1.3;letter-spacing:-.04em;margin:22px 0; }
+    .quote-box p { color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase; }
+    .footer { background:#0b1629;color:rgba(255,255,255,.65);padding:55px 0 25px; }
+    .footer .navbar-brand { color:#fff; }.footer p { font-size:13px;line-height:1.8;max-width:360px; }
+    .footer a { color:rgba(255,255,255,.65);font-size:13px; }.footer a:hover { color:#fff; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1);margin-top:35px;padding-top:20px;font-size:12px; }
+    .back-top { position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:14px;background:var(--red);color:white;font-size:20px;box-shadow:0 10px 25px rgba(232,61,77,.3);display:none;z-index:1000; }
+    .back-top:hover { background:var(--red-dark); }
+    .reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease; }
+    .reveal.visible { opacity:1;transform:translateY(0); }
+    @media (max-width:991px) {
+      .navbar-collapse { background:#14243d;padding:15px 18px;border-radius:16px;margin-top:12px; }
+      .hero { padding-top:130px; }.hero-visual { max-width:390px;margin-top:55px; }.visual-card { min-height:390px; }
+      .tag-one { left:0; }.tag-two { right:0; }
+      .stat + .stat { border-left:0; }
+    }
+    @media (max-width:575px) {
+      .hero { min-height:auto;padding:125px 0 75px; }.hero h1 { font-size:3.1rem; }
+      .visual-card { min-height:320px; }.medical-cross { width:140px;height:140px;border-radius:35px; }.medical-cross span { font-size:110px; }
+      .floating-tag { padding:10px 12px;font-size:11px; }.tag-one { top:35px; }.tag-two { bottom:35px; }
+      .section-pad { padding:75px 0; }.quiz-wrap { padding:23px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#anasayfa"><span class="brand-mark">+</span> PARAMEDİK<span style="color:#ff6572">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Menüyü aç"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#hakkinda">Günün Anlamı</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gorevler">Görevleri</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ilk-yardim">İlk Adımlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bilgi">Bilgi Testi</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-danger btn-sm" href="#ilk-yardim">Bilgi Edin <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="anasayfa">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="eyebrow">Dünya Paramedik Günü · 8 Eylül</div>
+          <h1>Her saniye,<br><span>bir hayat.</span></h1>
+          <p class="hero-copy">Zamanla yarışan, umuda ilk ulaşan ve hayatın en zor anlarında yanında olan paramediklere… Bugün, onların cesaretini, bilgisini ve emeğini hatırlama günü.</p>
+          <div class="hero-actions">
+            <a href="#hakkinda" class="btn btn-danger">Bu özel günü keşfet <span aria-hidden="true">→</span></a>
+            <a href="#ilk-yardim" class="btn btn-outline-light">İlk yardım bilgisi</a>
+          </div>
+          <div class="hero-note"><span class="pulse"></span> Bir meslekten fazlası: insan hayatına dokunmak.</div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-visual">
+            <div class="visual-card">
+              <div class="medical-cross"><span>+</span></div>
+              <div class="floating-tag tag-one"><span class="tag-icon">♡</span> Önce insan<small>Her koşulda, her zaman</small></div>
+              <div class="floating-tag tag-two"><span class="tag-icon">✚</span> Umuda ilk adım<small>Bilgi · Cesaret · Şefkat</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-band">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="stat"><strong>7/24</strong><span>Kesintisiz görev</span></div></div>
+        <div class="col-6 col-lg-3"><div class="stat"><strong>112</strong><span>Acil çağrı numarası</span></div></div>
+        <div class="col-6 col-lg-3"><div class="stat"><strong>1</strong><span>Öncelik: insan hayatı</span></div></div>
+        <div class="col-6 col-lg-3"><div class="stat"><strong>365</strong><span>Gün özveri ve emek</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-pad" id="hakkinda">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-7 reveal">
+            <div class="section-kicker">8 Eylül · Dünya Paramedik Günü</div>
+            <h2 class="section-title">Bir üniformanın ardında,<br>kocaman bir yürek var.</h2>
+          </div>
+          <div class="col-lg-5 reveal"><p class="section-lead mb-0">Dünya Paramedik Günü, acil sağlık hizmetlerinde görev alan paramediklerin toplum sağlığına katkısını görünür kılmak ve özverili çalışmalarına teşekkür etmek için anılır.</p></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">♡</div><h3>İnsan odaklı yaklaşım</h3><p>Her vaka bir istatistik değil, bir insanın ve ailesinin hayatıdır. Empati ve saygı, müdahalenin ayrılmaz parçasıdır.</p></article></div>
+          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">✚</div><h3>Bilgi ve hızlı karar</h3><p>Paramedikler, eğitim ve klinik becerilerini kullanarak olay yerinde hızlı, dikkatli ve ekip koordinasyonuna dayalı kararlar verir.</p></article></div>
+          <div class="col-md-4 reveal"><article class="mission-card"><div class="icon-box">◈</div><h3>Güven ve dayanışma</h3><p>Ambulans ekibinden hastaneye uzanan süreçte iletişim, ekip çalışması ve güvenli yaklaşım hayatidir.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad pt-0" id="gorevler">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="section-kicker">Sahadaki güç</div>
+            <h2 class="section-title">Paramedikler<br>ne yapar?</h2>
+            <p class="section-lead">Acil sağlık hizmeti, yalnızca hastayı taşımaktan ibaret değildir. Süreç; güvenlik, değerlendirme, müdahale ve doğru merkeze naklin bir bütünüdür.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⌖</div><h3>Olay yeri değerlendirmesi</h3><p>Önce çevre ve ekip güvenliğini sağlar, hastanın durumunu sistematik biçimde değerlendirir.</p></article></div>
+              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">♡</div><h3>Acil müdahale</h3><p>Yetki, eğitim ve protokoller çerçevesinde gerekli acil bakım uygulamalarını gerçekleştirir.</p></article></div>
+              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⌁</div><h3>Hasta takibi</h3><p>Hastanın durumundaki değişiklikleri izler ve bakım sürecini buna göre yönetir.</p></article></div>
+              <div class="col-sm-6 reveal"><article class="mission-card"><div class="icon-box">⇢</div><h3>Güvenli nakil</h3><p>Uygun sağlık kuruluşuna nakli koordine eder, sağlık ekibine doğru bilgi aktarır.</p></article></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dark-section" id="ilk-yardim">
+      <div class="container position-relative">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <div class="section-kicker">Toplum için küçük bir rehber</div>
+            <h2 class="section-title">Acil durumda<br>doğru adım, fark yaratır.</h2>
+            <p class="section-lead">Bir acil durumla karşılaştığında sakin kalmak ve doğru sırayla hareket etmek önemlidir. Kendi güvenliğini tehlikeye atma; profesyonel yardım gelene kadar güvenli şekilde destek ol.</p>
+            <div class="step-list">
+              <div class="step"><div class="step-number">01</div><div><h3>Önce güvenliği sağla</h3><p>Kendini, çevredekileri ve olay yerindeki kişiyi ek bir tehlikeye maruz bırakma.</p></div></div>
+              <div class="step"><div class="step-number">02</div><div><h3>112 Acil Çağrı Merkezi'ni ara</h3><p>Konumu, olayın ne olduğunu, etkilenen kişi sayısını ve gözlemlediğin durumu açıkça aktar.</p></div></div>
+              <div class="step"><div class="step-number">03</div><div><h3>Görevlinin yönlendirmelerini izle</h3><p>Telefonu kapatma; soruları yanıtla ve yönlendirmeleri takip et. Bilmediğin bir uygulamayı deneme.</p></div></div>
+              <div class="step"><div class="step-number">04</div><div><h3>Ekiplere alan aç</h3><p>Ambulansın ulaşımını kolaylaştır, kalabalığı uzak tut ve ekip geldiğinde bilgileri paylaş.</p></div></div>
+            </div>
+          </div>
+          <div class="col-lg-5 offset-lg-1 reveal">
+            <div class="callout">
+              <div class="mb-3" style="font-size:35px">☎</div>
+              <h3>112'yi aramaktan çekinme.</h3>
+              <p>Hayati tehlike oluşturan acil durumlarda Türkiye'de tek numara 112'dir. Gereksiz aramalardan kaçın; hattı gerçekten yardıma ihtiyacı olanlar için açık tut.</p>
+              <a class="btn" href="tel:112">112'yi ara <span aria-hidden="true">↗</span></a>
+              <hr style="border-color:rgba(255,255,255,.25);margin:25px 0">
+              <small style="color:rgba(255,255,255,.78)">Bu içerik genel bilgilendirme amaçlıdır; profesyonel eğitim ve 112 görevlilerinin yönlendirmelerinin yerine geçmez.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="background:var(--cream)">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-7 reveal">
+            <div class="section-kicker">Doğru bilinen yanlışlar</div>
+            <h2 class="section-title">Acil sağlık hakkında<br>bilmen gerekenler.</h2>
+            <p class="section-lead">Doğru bilgi, doğru davranışın ilk adımıdır. Acil durumlarda kulaktan dolma bilgiler yerine güvenilir yönlendirmeleri esas al.</p>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“112'yi ararken önce adresi söylemeliyim.”</h3><p>Konumunu mümkün olduğunca açık belirt. Görevlinin sorularını sırayla yanıtla ve telefonu onun yönlendirmesi olmadan kapatma.</p></div></div>
+          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“Kalabalık olmak yardım etmek demektir.”</h3><p>Olay yerinde kalabalık ve karmaşa ekiplerin çalışmasını zorlaştırabilir. Alan açmak ve güvenliği korumak da yardımdır.</p></div></div>
+          <div class="col-md-4 reveal"><div class="myth-card"><span class="myth-label">Hatırla</span><h3>“Her müdahaleyi herkes yapabilir.”</h3><p>Yalnızca eğitimini aldığın ve güvenli biçimde uygulayabildiğin desteği ver. Acil çağrı görevlisinin talimatlarını izle.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="bilgi">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="section-kicker">Kendini dene</div>
+            <h2 class="section-title">Acil durum<br>bilgin ne durumda?</h2>
+            <p class="section-lead">Kısa bilgi testini çöz. Küçük bir hatırlatma, gerçek hayatta büyük fark yaratabilir.</p>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="quiz-wrap">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="section-kicker">Mini bilgi testi</span>
+                <span class="badge rounded-pill text-bg-light px-3 py-2" id="quizProgress">Soru 1 / 3</span>
+              </div>
+              <h3 class="h4 fw-bold mb-3" id="question">Acil bir durumda Türkiye'de hangi numara aranmalıdır?</h3>
+              <div id="options">
+                <button class="quiz-option" data-answer="false">155</button>
+                <button class="quiz-option" data-answer="true">112</button>
+                <button class="quiz-option" data-answer="false">118</button>
+              </div>
+              <div class="quiz-feedback" id="feedback" aria-live="polite"></div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-secondary small" id="scoreText">Doğru cevap: 0</span>
+                <button class="btn btn-danger btn-sm" id="nextQuestion" disabled>Sonraki soru →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container">
+        <div class="quote-box reveal">
+          <div class="quote-mark">“</div>
+          <blockquote>“Bazen bir ses, bir dokunuş, doğru zamanda gelen bir yardım… Bir hayatın yeniden başlaması demektir.”</blockquote>
+          <p>Hayat kurtaran tüm paramediklere teşekkürler.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <a class="navbar-brand mb-3" href="#anasayfa"><span class="brand-mark">+</span> PARAMEDİK<span style="color:#ff6572">.</span></a>
+          <p>İnsan hayatına adanmış emeğe saygıyla… Dünya Paramedik Günü kutlu olsun. Bilinçli toplum, güçlü acil sağlık hizmetlerinin en önemli destekçilerindendir.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Hızlı bağlantılar</h6>
+          <ul class="list-unstyled d-grid gap-2">
+            <li><a href="#hakkinda">Günün anlamı</a></li><li><a href="#gorevler">Paramediklerin görevleri</a></li><li><a href="#ilk-yardim">Acil durumda ilk adımlar</a></li><li><a href="#bilgi">Bilgi testi</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Önemli bilgi</h6>
+          <p class="mb-2">Türkiye Acil Çağrı Merkezi</p>
+          <a href="tel:112" class="text-white fw-bold" style="font-size:28px">112</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© <span id="year"></span> Dünya Paramedik Günü · Farkındalık çalışması</span>
+        <span>Saygı, bilgi ve yaşam için.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Sayfanın başına dön">↑</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(function () {
+      // Yıl bilgisi
+      $("#year").text(new Date().getFullYear());
+
+      // Kaydırma davranışları
+      function handleScroll() {
+        const y = $(window).scrollTop();
+        $("#mainNav").toggleClass("scrolled", y > 30);
+        $("#backTop").stop(true, true).fadeToggle(250, y > 500);
+        $(".reveal").each(function () {
+          if ($(this).offset().top < y + $(window).height() - 70) {
+            $(this).addClass("visible");
+          }
+        });
+      }
+      $(window).on("scroll", handleScroll);
+      handleScroll();
+
+      // Mobil menüden bağlantı seçilince menüyü kapat
+      $(".navbar-nav .nav-link, .navbar-nav .btn").on("click", function () {
+        const menu = document.getElementById("navMenu");
+        if (menu && menu.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+
+      // Sayfa başına dön
+      $("#backTop").on("click", function () {
+        $("html, body").animate({ scrollTop: 0 }, 650);
+      });
+
+      // Mini bilgi testi
+      const questions = [
+        {
+          q: "Acil bir durumda Türkiye'de hangi numara aranmalıdır?",
+          options: ["155", "112", "118"],
+          correct: 1,
+          explanation: "Doğru! Türkiye'de acil çağrılar 112 üzerinden karşılanır."
+        },
+        {
+          q: "Acil bir olay yerinde ilk öncelik nedir?",
+          options: ["Hemen kalabalığa karışmak", "Olay yerinin güvenliğini değerlendirmek", "Fotoğraf çekmek"],
+          correct: 1,
+          explanation: "Doğru! Önce kendi güvenliğini, çevrenin ve olay yerinin güvenliğini değerlendir."
+        },
+        {
+          q: "112 ile görüşürken ne yapılmalıdır?",
+          options: ["Sorulara açık yanıt verip görevlinin yönlendirmesini izlemek", "Konuşmayı hemen bitirmek", "Aynı anda farklı numaraları aramak"],
+          correct: 0,
+          explanation: "Doğru! Konumu ve durumu açıkça aktar, görevlinin yönlendirmelerini takip et."
+        }
+      ];
+      let current = 0, score = 0, answered = false;
+
+      function renderQuestion() {
+        const item = questions[current];
+        answered = false;
+        $("#question").text(item.q);
+        $("#quizProgress").text("Soru " + (current + 1) + " / " + questions.length);
+        $("#feedback").text("").removeClass("good bad");
+        $("#nextQuestion").prop("disabled", true).text(current === questions.length - 1 ? "Testi bitir →" : "Sonraki soru →");
+        $("#options").empty();
+        item.options.forEach(function (option, index) {
+          $("<button>", {
+            type: "button",
+            class: "quiz-option",
+            text: option,
+            "data-index": index
+          }).appendTo("#options");
+        });
+        $("#scoreText").text("Doğru cevap: " + score);
+      }
+
+      $("#options").on("click", ".quiz-option", function () {
+        if (answered) return;
+        answered = true;
+        const chosen = Number($(this).attr("data-index"));
+        const item = questions[current];
+        $(".quiz-option").prop("disabled", true);
+        $(".quiz-option").eq(item.correct).addClass("selected");
+        if (chosen === item.correct) {
+          score++;
+          $("#feedback").text(item.explanation).addClass("good");
+        } else {
+          $(this).addClass("selected");
+          $("#feedback").text("Bu kez olmadı. Doğru yanıt: " + item.options[item.correct] + ".").addClass("bad");
+        }
+        $("#scoreText").text("Doğru cevap: " + score);
+        $("#nextQuestion").prop("disabled", false);
+      });
+
+      $("#nextQuestion").on("click", function () {
+        if (!answered) return;
+        if (current < questions.length - 1) {
+          current++;
+          renderQuestion();
+        } else {
+          $("#question").text("Test tamamlandı!");
+          $("#options").empty();
+          $("#feedback").removeClass("bad").addClass("good").text("Sonuç: " + score + " / " + questions.length + " doğru. Öğrenmeye ve farkındalık oluşturmaya devam et!");
+          $("#quizProgress").text("Tamamlandı");
+          $("#nextQuestion").prop("disabled", false).text("Yeniden çöz");
+          $("#nextQuestion").off("click").on("click", function () {
+            current = 0; score = 0;
+            $(this).off("click").on("click", arguments.callee);
+            renderQuestion();
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
